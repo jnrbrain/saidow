@@ -6,6 +6,82 @@
 
 const PROJECTS = {
 
+  "deniz-cam": {
+    section: "Tasarım & Yazılım",
+    category: "Dijital Dönüşüm",
+    title: "Deniz Cam — Siparişten Üretime",
+    meta: "Deniz Cam Dekorasyon · Dijital Dönüşüm Uzmanı · İstanbul",
+    desc: "Deniz Cam Dekorasyon’da özel cam siparişlerini üretim ve montaja taşıyan bir sistem geliştiriyorum. Satış, muhasebe, ofis, saha, imalathane ve montaj ekiplerini aynı iş akışında buluşturmayı hedefliyorum.",
+    section_en: "Design & Code",
+    category_en: "Digital Transformation",
+    title_en: "Deniz Cam — From Order to Production",
+    meta_en: "Deniz Cam Dekorasyon · Digital Transformation Specialist · Istanbul, Türkiye",
+    desc_en: "At Deniz Cam Dekorasyon, I’m building a system that follows each custom glass order through production and installation. My goal is to connect sales, accounting, office staff, field teams, the workshop, and installers in one workflow.",
+    sections: [
+      {
+        heading: "Tasarım ve üretilebilirlik",
+        paragraphs: [
+          "Her birim için kendi işine uygun arayüzler tasarlıyorum. Sipariş ekranında ekipler cam türünü, ölçüleri ve kenar işlemlerini seçebiliyor. Döndürülebilen 3B önizleme, bir kutunun nasıl bir araya geleceğini gösteriyor.",
+          "Üretilebilirlik, bir tasarımın atölyedeki malzeme, makine ve yöntemlerle yapılabilmesi demek. Bu üretim kurallarını arayüze taşıyorum. Siparişten oluşturulan imalathane formu, her parçanın kesim ölçüsünü ve uygulanacak işlemleri gösteriyor."
+        ]
+      },
+      {
+        heading: "Yazılım ve sistem tasarımı",
+        paragraphs: [
+          "Her birimin işine uygun .NET uygulamaları geliştiriyorum. Google Firebase ile kimlik doğrulama ve yedekleme için bir API servisi kurdum. Uygulamalar kullanıcı girişini ve yedeklemeyi bu ortak servis üzerinden yönetebiliyor.",
+          "UNS (Unified Namespace), sipariş ve üretim verilerine uygulamaların ortak kullanabileceği adresler verir. MQTT, uygulamaların ve makinelerin kısa mesajlarla bilgi paylaşmasını sağlayan bir iletişim protokolüdür. Bu iki yaklaşımı kullanarak bir kesim makinesinin «kesim tamamlandı» bilgisini ilgili ekiplere iletebildiği bir sistem tasarlıyorum."
+        ]
+      },
+      {
+        heading: "İstanbul’daki fabrikalar için hedefim",
+        paragraphs: [
+          "Atölyenin yıllar içinde geliştirdiği üretim bilgisini modern endüstriyel sistemlere aktarıyorum. İstanbul’daki fabrikalarda benzer sistemler kurarak tekrar veri girişini ve ekipler arasındaki beklemeyi azaltmayı hedefliyorum. Makineler de iş durumunu paylaşabildiğinde ekipler işleri daha hızlı takip edebilir ve aynı sürede daha fazla sipariş üretebilir."
+        ]
+      }
+    ],
+    sections_en: [
+      {
+        heading: "Design and manufacturability",
+        paragraphs: [
+          "I design interfaces around what each team needs to do. The order screen lets teams choose glass types, dimensions, and edge finishes. They can rotate a 3D preview to see how a custom box fits together.",
+          "Manufacturability means a design can be made with the materials, machines, and methods available on the shop floor. I bring those production rules into the interface. The workshop sheet turns an order into cut sizes and finishing instructions for each part."
+        ]
+      },
+      {
+        heading: "Software and system design",
+        paragraphs: [
+          "I build .NET applications around each team’s work. I built an API service with Google Firebase for authentication and backups. The apps can use that shared service to sign users in and back up data.",
+          "A Unified Namespace (UNS) gives order and production data shared addresses that different applications can use. MQTT is a messaging protocol that lets applications and machines exchange short updates. I’m designing a system that could use both to let a cutting machine tell the relevant teams when a cut is complete."
+        ]
+      },
+      {
+        heading: "My goal for factories in Istanbul",
+        paragraphs: [
+          "I translate established workshop practices into modern industrial software. I want to bring this approach to more factories in Istanbul so teams can spend less time re-entering data and waiting for handoffs. With machines reporting job status, teams could track work faster and get more orders through production."
+        ]
+      }
+    ],
+    captions: [
+      { alt: "Döndürülebilen 3B cam kutu ve yüzey seçim paneli", text: "Kutu tasarımı. Her yüzey için malzeme ve kalınlık seçilebiliyor." },
+      { alt: "Yeni sipariş formu ve cam ürünü kategorileri", text: "Sipariş girişi. Ekip, üretilecek ürünün kategorisini seçiyor." },
+      { alt: "Dört cam yüzeyiyle listelenen kutu", text: "Ürün listesi. Kutuyu oluşturan parçalar siparişte ayrı ayrı görünüyor." },
+      { alt: "Köşeleri yuvarlatılmış bir cam parçası ve ölçü alanları", text: "Parça önizlemesi. Ölçü değiştikçe camın dış hattı ve alanı güncelleniyor." },
+      { alt: "Düz ve kavisli bölümleri işaretlenmiş bir cam kenarı", text: "Rodaj seçimi. Ekip, her kenarda hangi düzeltme ve parlatma işleminin uygulanacağını belirleyebiliyor." },
+      { alt: "Kutu ve bileşenlerini listeleyen yazdırılabilir sipariş formu", text: "Sipariş formu. Ürün ve malzeme seçimleri tek belgede toplanıyor." },
+      { alt: "Kesim ölçülerini ve işlem adımlarını listeleyen imalathane formu", text: "İmalathane formu. Her parçanın kesim ölçüsü, malzemesi ve gerekli işlemleri listeleniyor." }
+    ],
+    captions_en: [
+      { alt: "Rotatable 3D glass box with a face selection panel", text: "Box configuration. Each face can have its own material and thickness." },
+      { alt: "New order form and glass product categories", text: "Order entry. The team starts by choosing which kind of glass product to make." },
+      { alt: "Box listed with its four glass faces", text: "Order items. The parts that make up the box appear individually in the order." },
+      { alt: "Rounded glass panel with dimension fields", text: "Part preview. Changes to dimensions update the outline and glass area." },
+      { alt: "Glass outline with straight and curved edges highlighted", text: "Edge finishing. The team can specify how each edge should be ground or polished." },
+      { alt: "Printable order form listing a box and its parts", text: "Order form. Product and material choices are collected in one document." },
+      { alt: "Workshop sheet listing cut dimensions and finishing steps", text: "Workshop sheet. It lists each part’s cut size, material, and required operations." }
+    ],
+    images: 6
+  },
+
   /* ---------- DESIGN ---------- */
 
   "momora": {
@@ -294,7 +370,7 @@ const PROJECTS = {
 
 // Kart sıralaması (önceki/sonraki gezinmesi için)
 const PROJECT_ORDER = [
-  "momora","yacht","funky-daft","urban-nexus","multimate","catia-chess",
+  "deniz-cam","momora","yacht","funky-daft","urban-nexus","multimate","catia-chess",
   "smart-faucet","halo-studio","firetape","marble-stand","ozlem-kristal","water-gun","hivennel",
   "hull-plugin","beyin-finance","taskisla","xox","plathue","windy-wand","hackathon"
 ];

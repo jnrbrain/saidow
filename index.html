@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=20.3">
+  <link rel="stylesheet" href="style.css?v=20.4">
 </head>
 <body>
   <!-- Subtle Grid Background -->
@@ -55,7 +55,7 @@
 
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="hero-stat-value" data-count="20">0</span>
+          <span class="hero-stat-value" data-count="21">0</span>
           <span class="hero-stat-label" data-i18n="hero_stat_projects">Proje</span>
         </div>
         <div class="hero-stat">
@@ -116,11 +116,12 @@
     <div class="section-header reveal">
       <span class="section-tag" data-i18n="design_tag">01 / INDUSTRIAL DESIGN</span>
       <h2 class="section-title" data-i18n="design_title">Endüstriyel Ürün Tasarımlarım</h2>
-      <p class="section-desc" data-i18n="design_desc">İstanbul Teknik Üniversitesi (İTÜ) akademik projeleri ve endüstriyel staj süreçlerinde geliştirilen tüm ürün tasarımları.</p>
+      <p class="section-desc" data-i18n="design_desc">İTÜ’de ve endüstride geliştirdiğim ürün, arayüz ve sistem tasarımları.</p>
     </div>
 
     <div class="filter-bar reveal" data-target="design-grid">
       <button data-filter="all" class="active" data-i18n="filter_all">Tümü</button>
+      <button data-filter="sistem" data-i18n="skill_system_design">Sistem Tasarımı</button>
       <button data-filter="urun" data-i18n="filter_product">Ürün</button>
       <button data-filter="mekan" data-i18n="filter_urban">Mekan & Kent</button>
       <button data-filter="yat" data-i18n="filter_yacht">Yat Tasarımı</button>
@@ -128,6 +129,20 @@
     </div>
 
     <div class="portfolio-grid" id="design-grid">
+      <a class="portfolio-item reveal" data-cat="sistem imalat" href="project.html?id=deniz-cam&amp;from=design">
+        <div class="item-media">
+          <img src="assets/img/deniz-cam/hero.jpg" alt="" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-title" data-i18n="p_deniz_title">Deniz Cam — Siparişten Üretime</h3>
+          <p class="item-desc" data-i18n="p_deniz_design_desc">Cam siparişlerini şekillendiren arayüzler tasarlıyorum. Ekipler, 3B önizlemede malzeme ve ölçü seçebiliyor. Bu seçimler, atölyenin kullanacağı üretim talimatlarına dönüşüyor.</p>
+          <div class="item-tags">
+            <span data-i18n="skill_system_design">Sistem Tasarımı</span>
+            <span data-i18n="p_deniz_interface_tag">Arayüz ve Etkileşim Tasarımı</span>
+          </div>
+        </div>
+      </a>
+
       <!-- Project 1: MOMORA -->
       <a class="portfolio-item reveal" data-cat="urun" href="project.html?id=momora">
         <div class="item-media">
@@ -291,17 +306,34 @@
     <div class="section-header reveal">
       <span class="section-tag" data-i18n="code_tag">02 / SOFTWARE & INTERACTION</span>
       <h2 class="section-title" data-i18n="code_title">Yazılım & İnteraktif Projeler</h2>
-      <p class="section-desc" data-i18n="code_desc">CAD eklenti geliştirme, AWS tabanlı backend mimarisi, algoritmik FinTech sistemleri ve dijital oyunlar.</p>
+      <p class="section-desc" data-i18n="code_desc">Üretim sistemleri, CAD eklentileri, bulut servisleri, finans teknolojileri ve oyunlar.</p>
     </div>
 
     <div class="filter-bar reveal" data-target="code-grid">
       <button data-filter="all" class="active" data-i18n="filter_all">Tümü</button>
+      <button data-filter="sistem" data-i18n="skill_system_design">Sistem Tasarımı</button>
       <button data-filter="cad" data-i18n="filter_cad">CAD & Araçlar</button>
       <button data-filter="fintech" data-i18n="filter_fintech">FinTech</button>
       <button data-filter="oyun" data-i18n="filter_game">Oyun</button>
     </div>
 
     <div class="portfolio-grid" id="code-grid">
+      <a class="portfolio-item reveal" data-cat="sistem" href="project.html?id=deniz-cam&amp;from=code">
+        <div class="item-media">
+          <img src="assets/img/deniz-cam/hero.jpg" alt="" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-title" data-i18n="p_deniz_title">Deniz Cam — Siparişten Üretime</h3>
+          <p class="item-desc" data-i18n="p_deniz_code_desc">Cam üretiminde ekipleri birbirine bağlamak için .NET uygulamaları geliştiriyorum. Üretim verisini UNS ile düzenleyip MQTT ile uygulamalar ve makineler arasında paylaşmayı hedefliyorum.</p>
+          <div class="item-tags">
+            <span data-i18n="p_deniz_transformation_tag">Dijital Dönüşüm</span>
+            <span data-i18n="skill_system_design">Sistem Tasarımı</span>
+            <span>UNS (Unified Namespace)</span>
+            <span>MQTT</span>
+          </div>
+        </div>
+      </a>
+
       <!-- Code 1: Rhino Hull Generator Plugin -->
       <a class="portfolio-item reveal" data-cat="cad" href="project.html?id=hull-plugin">
         <div class="item-media">
@@ -661,7 +693,7 @@
     <p><span data-i18n="footer_text">© 2026 Said Uludağ. Tüm hakları saklıdır. — </span><a href="https://saidow.com">saidow.com</a></p>
   </footer>
 
-  <script src="i18n.js?v=2.3"></script>
+  <script src="i18n.js?v=2.4"></script>
   <script src="main.js?v=14.0"></script>
 </body>
 </html>

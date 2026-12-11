@@ -25,7 +25,7 @@ const TRANSLATIONS = {
     // Design Section
     design_tag: "01 / ENDÜSTRİYEL TASARIM",
     design_title: "Endüstriyel Ürün Tasarımlarım",
-    design_desc: "İstanbul Teknik Üniversitesi (İTÜ) akademik projeleri ve endüstriyel staj süreçlerinde geliştirilen tüm ürün tasarımları.",
+    design_desc: "İTÜ’de ve endüstride geliştirdiğim ürün, arayüz ve sistem tasarımları.",
     filter_all: "Tümü",
     filter_product: "Ürün",
     filter_urban: "Mekan & Kent",
@@ -33,6 +33,9 @@ const TRANSLATIONS = {
     filter_manufacturing: "İmalat & Staj",
 
     // Design Project Items
+    p_deniz_title: "Deniz Cam — Siparişten Üretime",
+    p_deniz_design_desc: "Cam siparişlerini şekillendiren arayüzler tasarlıyorum. Ekipler, 3B önizlemede malzeme ve ölçü seçebiliyor. Bu seçimler, atölyenin kullanacağı üretim talimatlarına dönüşüyor.",
+    p_deniz_interface_tag: "Arayüz ve Etkileşim Tasarımı",
     p_momora_cat: "Mezuniyet Projesi / Medikal",
     p_momora_desc: "Hamile anneler için kan basıncı takibi, dinamolu hava şişirme mekanizması ve modüler ısı terapisi sunan medikal bakım kiti.",
     p_yacht_cat: "Gemi & Yat Tasarımı",
@@ -69,11 +72,13 @@ const TRANSLATIONS = {
     // Code Section
     code_tag: "02 / YAZILIM & ETKİLEŞİM",
     code_title: "Yazılım & İnteraktif Projeler",
-    code_desc: "CAD eklenti geliştirme, AWS tabanlı backend mimarisi, algoritmik FinTech sistemleri ve dijital oyunlar.",
+    code_desc: "Üretim sistemleri, CAD eklentileri, bulut servisleri, finans teknolojileri ve oyunlar.",
     filter_cad: "CAD & Araçlar",
     filter_fintech: "FinTech",
     filter_game: "Oyun",
 
+    p_deniz_code_desc: "Cam üretiminde ekipleri birbirine bağlamak için .NET uygulamaları geliştiriyorum. Üretim verisini UNS ile düzenleyip MQTT ile uygulamalar ve makineler arasında paylaşmayı hedefliyorum.",
+    p_deniz_transformation_tag: "Dijital Dönüşüm",
     p_hull_cat: "Rhino CAD Eklentisi",
     p_hull_desc: "Rhinoceros 3D için Python ile geliştirdiğim, gemi/yat gövdelerini otomatik parametrik oluşturan ve anlık hidrostatik rapor üreten yazılım eklentisi.",
     p_beyin_cat: "FinTech Girişimi & AWS Altyapısı",
@@ -176,6 +181,7 @@ const TRANSLATIONS = {
 
     // Project Details Page
     project_back: "← Tüm Projeler",
+    project_gallery: "Uygulamadan ekranlar ve formlar",
     project_external: "Projeyi Ziyaret Et ↗"
   },
 
@@ -205,7 +211,7 @@ const TRANSLATIONS = {
     // Design Section
     design_tag: "01 / INDUSTRIAL DESIGN",
     design_title: "Industrial Product Designs",
-    design_desc: "All product designs developed during Istanbul Technical University (ITU) academic projects and industrial internships.",
+    design_desc: "Products, interfaces, and systems I’ve designed at Istanbul Technical University and in industry.",
     filter_all: "All",
     filter_product: "Product",
     filter_urban: "Space & Urban",
@@ -213,6 +219,9 @@ const TRANSLATIONS = {
     filter_manufacturing: "Manufacturing & Internship",
 
     // Design Project Items
+    p_deniz_title: "Deniz Cam — From Order to Production",
+    p_deniz_design_desc: "I design interfaces for configuring custom glass orders. Teams can set dimensions and choose materials in a 3D preview. Their choices carry over to the instructions used on the shop floor.",
+    p_deniz_interface_tag: "Interface & Interaction Design",
     p_momora_cat: "Graduation Project / Medical",
     p_momora_desc: "A medical care kit for pregnant mothers featuring blood pressure monitoring, a dynamo-powered air inflation mechanism, and modular heat therapy.",
     p_yacht_cat: "Naval & Yacht Design",
@@ -249,11 +258,13 @@ const TRANSLATIONS = {
     // Code Section
     code_tag: "02 / SOFTWARE & INTERACTION",
     code_title: "Software & Interactive Projects",
-    code_desc: "CAD plugin development, AWS-backed serverless architecture, algorithmic FinTech systems, and digital games.",
+    code_desc: "Manufacturing systems, CAD plugins, cloud services, financial technology, and games.",
     filter_cad: "CAD & Tools",
     filter_fintech: "FinTech",
     filter_game: "Games",
 
+    p_deniz_code_desc: "I build .NET apps to connect teams in glass manufacturing. I’m designing how applications and machines can share production updates using MQTT and a Unified Namespace.",
+    p_deniz_transformation_tag: "Digital Transformation",
     p_hull_cat: "Rhino CAD Plugin",
     p_hull_desc: "Python CAD plugin for Rhinoceros 3D that automatically generates parametric yacht hulls and produces real-time hydrostatic reports.",
     p_beyin_cat: "FinTech Startup & AWS Backend",
@@ -356,6 +367,7 @@ const TRANSLATIONS = {
 
     // Project Details Page
     project_back: "← All Projects",
+    project_gallery: "Screens and forms",
     project_external: "Visit Project ↗"
   }
 };

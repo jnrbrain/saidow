@@ -810,6 +810,10 @@ body {
   font-weight: 400;
 }
 
+.item-tags {
+  margin-top: 12px;
+}
+
 /* About & Skills */
 .about-card {
   background: var(--color-oatmilk-card);
@@ -1051,6 +1055,34 @@ body {
   color: #FFFFFF;
 }
 
+.project-sections:not(:empty) {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 40px;
+  max-width: 820px;
+}
+
+.project-sections section {
+  border-top: 1.5px solid var(--border-color);
+  padding-top: 18px;
+}
+
+.project-subheading {
+  font-family: var(--font-condensed);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.project-sections p {
+  color: var(--color-text-sub);
+  line-height: 1.7;
+}
+
+.project-sections p + p {
+  margin-top: 10px;
+}
+
 .project-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -1067,6 +1099,31 @@ body {
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: #FFFFFF;
+}
+
+.project-gallery--captioned {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.project-gallery--captioned img {
+  max-height: none;
+}
+
+.project-gallery figcaption {
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+@media (min-width: 720px) {
+  .project-gallery--captioned {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-gallery-feature {
+    grid-column: 1 / -1;
+  }
 }
 
 .project-nav {
@@ -1433,13 +1490,15 @@ body {
   margin-bottom: 12px;
 }
 
-.exp-skills {
+.exp-skills,
+.item-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.exp-skills span {
+.exp-skills span,
+.item-tags span {
   font-size: 0.72rem;
   font-family: var(--font-mono);
   font-weight: 600;
