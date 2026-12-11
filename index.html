@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=20.0">
+  <link rel="stylesheet" href="style.css?v=20.1">
 </head>
 <body>
   <!-- Subtle Grid Background -->
@@ -409,19 +409,20 @@
         <div class="exp-card">
           <div class="exp-header">
             <div class="exp-title-group">
-              <h3 class="exp-title" data-i18n="exp_deniz_title">Industrial Design Intern</h3>
+              <h3 class="exp-title" data-i18n="exp_deniz_title">Dijital Dönüşüm Uzmanı</h3>
               <span class="exp-company" data-i18n="exp_deniz_company">Deniz Cam Dekorasyon San. ve Tic. Ltd.Şti.</span>
             </div>
-            <span class="exp-badge" data-i18n="exp_intern_badge">Staj</span>
+            <span class="exp-badge exp-badge--active" data-i18n="exp_active_badge">Aktif</span>
           </div>
           <div class="exp-meta">
-            <span data-i18n="exp_deniz_date">Tem 2026 – Devam Ediyor</span>
+            <span data-i18n="exp_deniz_date">Temmuz 2026’dan beri şirkette</span>
             <span data-i18n="exp_deniz_loc">Kâğıthane, İstanbul</span>
           </div>
           <div class="exp-skills">
             <span>Rhinoceros</span>
-            <span>Stained Glass</span>
-            <span>Cam Tasarımı</span>
+            <span data-i18n="skill_stained_glass">Vitray</span>
+            <span data-i18n="skill_glass_design">Cam Tasarımı</span>
+            <span data-i18n="skill_system_design">Sistem Tasarımı</span>
           </div>
         </div>
       </div>
@@ -443,7 +444,7 @@
           </div>
           <div class="exp-skills">
             <span>Rhinoceros</span>
-            <span>Cam İşleme</span>
+            <span data-i18n="skill_glass_processing">Cam İşleme</span>
             <span>KeyShot</span>
           </div>
           <a href="project.html?id=ozlem-kristal" class="exp-project-link" data-i18n="exp_link">Staj Projelerini İncele →</a>
@@ -467,9 +468,9 @@
           </div>
           <p class="exp-desc" data-i18n="exp_erasmus_desc">Erasmus for Young Entrepreneurs programı kapsamında sosyal medya yönetimi, veritabanı ve proje yönetimi üzerine çalışıldı. HE: Adriana Bebelea, IO: İstanbul Sanayi Odası.</p>
           <div class="exp-skills">
-            <span>Project Management</span>
-            <span>Content Editing</span>
-            <span>Social Media</span>
+            <span data-i18n="skill_project_management">Proje Yönetimi</span>
+            <span data-i18n="skill_content_editing">İçerik Düzenleme</span>
+            <span data-i18n="skill_social_media">Sosyal Medya</span>
           </div>
         </div>
       </div>
@@ -489,14 +490,14 @@
             <span data-i18n="exp_beyin_date">Şub 2022 – Devam Ediyor</span>
             <span data-i18n="exp_beyin_loc">İstanbul, Türkiye</span>
           </div>
-          <p class="exp-desc" data-i18n="exp_beyin_desc">Kullanıcıların finansal piyasalarda daha bilinçli kararlar almasına yardımcı olan teknoloji odaklı FinTech girişimi. Teknik göstergeler, algoritmik sinyaller ve veri görselleştirme araçları geliştiriyoruz. İTÜ Çekirdek Ön Kuluçka programı mezunu, AWS Startups $25.000 hibe destekçisi.</p>
+          <p class="exp-desc" data-i18n="exp_beyin_desc">Kullanıcıların finansal piyasalarda daha bilinçli kararlar almasına yardımcı olan teknoloji odaklı FinTech girişimi. Teknik göstergeler, algoritmik sinyaller ve veri görselleştirme araçları geliştiriyoruz. İTÜ Çekirdek Ön Kuluçka programını tamamladık ve AWS Startups’tan 25.000 ABD doları değerinde AWS kredisi aldık.</p>
           <div class="exp-skills">
             <span>AWS</span>
             <span>DynamoDB</span>
-            <span>Data Visualization</span>
+            <span data-i18n="skill_data_visualization">Veri Görselleştirme</span>
             <span>API</span>
             <span>UI/UX</span>
-            <span>FinTech</span>
+            <span data-i18n="skill_fintech">Finans Teknolojileri</span>
           </div>
         </div>
       </div>
@@ -511,20 +512,36 @@
         <span class="section-tag" data-i18n="about_tag">HAKKIMDA</span>
         <h2>M. Said Uludağ</h2>
         <p><em data-i18n="about_quote">"Benim için tasarım, disiplinler arasında bir köprüdür. Fiziksel ürünler, dijital sistemler ve kullanıcı deneyimini tek bir odakta buluşturuyorum."</em></p>
-        <p style="margin-top: 12px;" data-i18n="about_p">İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirmenin yanı sıra etkileşim tasarımı, AWS tabanlı backend sistemleri, Python/C++ ile CAD eklenti geliştirme ve mobil arayüzler üzerine çalışıyorum.</p>
-        
+        <p style="margin-top: 12px;" data-i18n="about_p">İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Python ve C++ ile yazılım geliştiriyorum ve aşağıdaki AWS servislerini etkin kullanıyorum.</p>
+
+        <h3 class="section-tag" data-i18n="about_aws_tag">AWS Servisleri</h3>
+        <ul class="aws-services">
+          <li>API Gateway</li>
+          <li>Lambda</li>
+          <li>DynamoDB</li>
+          <li>S3</li>
+          <li>Lightsail</li>
+          <li>SQS</li>
+          <li>WAF</li>
+          <li>NAT Gateway</li>
+        </ul>
+
         <div class="skills-list" style="margin-top: 24px;">
-          <span class="skill-pill">İTÜ Endüstriyel Tasarım (2021-2026)</span>
+          <span class="skill-pill" data-i18n="skill_education">İTÜ Endüstriyel Tasarım (2021–2026)</span>
           <span class="skill-pill">Python</span>
           <span class="skill-pill">C++</span>
-          <span class="skill-pill">Plugin Scripting</span>
+          <span class="skill-pill" data-i18n="skill_plugin_scripting">Eklenti Betikleri</span>
           <span class="skill-pill">Rhinoceros</span>
           <span class="skill-pill">CATIA V5</span>
           <span class="skill-pill">KeyShot</span>
           <span class="skill-pill">AWS (Amazon Web Services)</span>
-          <span class="skill-pill">RESTful APIs</span>
-          <span class="skill-pill">DFMA / DFM & CNC</span>
-          <span class="skill-pill">FinTech (Beyin Finance)</span>
+          <span class="skill-pill" data-i18n="skill_rest_apis">RESTful API’ler</span>
+          <span class="skill-pill">DFMA</span>
+          <span class="skill-pill">DFM</span>
+          <span class="skill-pill">CNC</span>
+          <span class="skill-pill" data-i18n="skill_system_design">Sistem Tasarımı</span>
+          <span class="skill-pill" data-i18n="skill_interaction_design">Etkileşim Tasarımı</span>
+          <span class="skill-pill" data-i18n="skill_beyin_finance">Finans Teknolojileri (Beyin Finance)</span>
         </div>
 
         <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-color);">
@@ -533,7 +550,7 @@
             <span style="color: var(--color-atomic-orange); font-weight: 700;" data-i18n="award_1">★ 1.lik: 2019 "Fikrinle Yürü Fikrinle Büyü" Dijital Oyun Yarışması (Mersin Technoscope)</span>
             <span style="color: var(--color-atomic-orange); font-weight: 700;" data-i18n="award_2">★ 2.lik: 2022 İTÜ GameTech Hackathon (GoodJob Games - Memory Looper)</span>
             <span style="color: var(--color-atomic-orange); font-weight: 700;" data-i18n="award_3">★ 2022 2. Dönem İTÜ Çekirdek Ön Kuluçka Programı Kabulü (Beyin Finance)</span>
-            <span style="color: var(--color-atomic-orange); font-weight: 700;" data-i18n="award_4">★ 25.000$ AWS Startups Hibe Desteği</span>
+            <span style="color: var(--color-atomic-orange); font-weight: 700;" data-i18n="award_4">★ 25.000 ABD doları değerinde AWS kredisi</span>
             <span style="color: var(--color-atomic-orange); font-weight: 700;" data-i18n="award_5">★ 2026 LimonCloud Finansal AI Proje Ortaklığı</span>
           </div>
         </div>
@@ -607,7 +624,7 @@
     <p><span data-i18n="footer_text">© 2026 Said Uludağ. Tüm hakları saklıdır. — </span><a href="https://saidow.com">saidow.com</a></p>
   </footer>
 
-  <script src="i18n.js?v=2.0"></script>
+  <script src="i18n.js?v=2.1"></script>
   <script src="main.js?v=14.0"></script>
 </body>
 </html>

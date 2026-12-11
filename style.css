@@ -835,6 +835,19 @@ body {
   max-width: 800px;
 }
 
+.aws-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-inline-start: 1em;
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+}
+
+.aws-services li::marker {
+  color: var(--color-atomic-orange);
+}
+
 .skills-list {
   display: flex;
   flex-wrap: wrap;

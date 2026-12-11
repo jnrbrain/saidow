@@ -103,9 +103,9 @@ const TRANSLATIONS = {
     exp_active_badge: "Aktif",
     exp_link: "Staj Projelerini İncele →",
 
-    exp_deniz_title: "Endüstriyel Tasarım Stajyeri",
+    exp_deniz_title: "Dijital Dönüşüm Uzmanı",
     exp_deniz_company: "Deniz Cam Dekorasyon San. ve Tic. Ltd.Şti.",
-    exp_deniz_date: "Tem 2026 – Devam Ediyor",
+    exp_deniz_date: "Temmuz 2026’dan beri şirkette",
     exp_deniz_loc: "Kâğıthane, İstanbul",
 
     exp_ozlem_title: "Endüstriyel Tasarım Stajyeri",
@@ -123,17 +123,34 @@ const TRANSLATIONS = {
     exp_beyin_company: "Beyin Finance · İTÜ Çekirdek Ön Kuluçka",
     exp_beyin_date: "Şub 2022 – Devam Ediyor",
     exp_beyin_loc: "İstanbul, Türkiye",
-    exp_beyin_desc: "Kullanıcıların finansal piyasalarda daha bilinçli kararlar almasına yardımcı olan teknoloji odaklı FinTech girişimi. Teknik göstergeler, algoritmik sinyaller ve veri görselleştirme araçları geliştiriyoruz. İTÜ Çekirdek Ön Kuluçka programı mezunu, AWS Startups $25.000 hibe destekçisi.",
+    exp_beyin_desc: "Kullanıcıların finansal piyasalarda daha bilinçli kararlar almasına yardımcı olan teknoloji odaklı FinTech girişimi. Teknik göstergeler, algoritmik sinyaller ve veri görselleştirme araçları geliştiriyoruz. İTÜ Çekirdek Ön Kuluçka programını tamamladık ve AWS Startups’tan 25.000 ABD doları değerinde AWS kredisi aldık.",
+
+    // Skill Tags
+    skill_stained_glass: "Vitray",
+    skill_glass_design: "Cam Tasarımı",
+    skill_glass_processing: "Cam İşleme",
+    skill_project_management: "Proje Yönetimi",
+    skill_content_editing: "İçerik Düzenleme",
+    skill_social_media: "Sosyal Medya",
+    skill_data_visualization: "Veri Görselleştirme",
+    skill_fintech: "Finans Teknolojileri",
+    skill_education: "İTÜ Endüstriyel Tasarım (2021–2026)",
+    skill_plugin_scripting: "Eklenti Betikleri",
+    skill_rest_apis: "RESTful API’ler",
+    skill_system_design: "Sistem Tasarımı",
+    skill_interaction_design: "Etkileşim Tasarımı",
+    skill_beyin_finance: "Finans Teknolojileri (Beyin Finance)",
 
     // About Section
     about_tag: "HAKKIMDA",
     about_quote: "\"Benim için tasarım, disiplinler arasında bir köprüdür. Fiziksel ürünler, dijital sistemler ve kullanıcı deneyimini tek bir odakta buluşturuyorum.\"",
-    about_p: "İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirmenin yanı sıra etkileşim tasarımı, AWS tabanlı backend sistemleri, Python/C++ ile CAD eklenti geliştirme ve mobil arayüzler üzerine çalışıyorum.",
+    about_p: "İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Python ve C++ ile yazılım geliştiriyorum ve aşağıdaki AWS servislerini etkin kullanıyorum.",
+    about_aws_tag: "AWS Servisleri",
     about_awards_tag: "BAŞARILAR & DESTEKLER",
     award_1: "★ 1.lik: 2019 \"Fikrinle Yürü Fikrinle Büyü\" Dijital Oyun Yarışması (Mersin Technoscope)",
     award_2: "★ 2.lik: 2022 İTÜ GameTech Hackathon (GoodJob Games - Memory Looper)",
     award_3: "★ 2022 2. Dönem İTÜ Çekirdek Ön Kuluçka Programı Kabulü (Beyin Finance)",
-    award_4: "★ 25.000$ AWS Startups Hibe Desteği",
+    award_4: "★ 25.000 ABD doları değerinde AWS kredisi",
     award_5: "★ 2026 LimonCloud Finansal AI Proje Ortaklığı",
 
     // Contact Section
@@ -256,9 +273,9 @@ const TRANSLATIONS = {
     exp_active_badge: "Active",
     exp_link: "View Internship Projects →",
 
-    exp_deniz_title: "Industrial Design Intern",
+    exp_deniz_title: "Digital Transformation Specialist",
     exp_deniz_company: "Deniz Cam Decoration Ind. & Trade Co.",
-    exp_deniz_date: "Jul 2026 – Present",
+    exp_deniz_date: "With the company since July 2026",
     exp_deniz_loc: "Kâğıthane, Istanbul",
 
     exp_ozlem_title: "Industrial Design Intern",
@@ -276,17 +293,34 @@ const TRANSLATIONS = {
     exp_beyin_company: "Beyin Finance · ITU Çekirdek Pre-Incubation",
     exp_beyin_date: "Feb 2022 – Present",
     exp_beyin_loc: "Istanbul, Turkey",
-    exp_beyin_desc: "Tech-driven FinTech startup helping traders make smarter financial decisions. Developed AWS backend, algorithmic signal tools, and data visualizations. ITU Çekirdek graduate, recipient of $25,000 AWS Startups grant.",
+    exp_beyin_desc: "Tech-driven FinTech startup helping traders make smarter financial decisions. Developed AWS backend, algorithmic signal tools, and data visualizations. The startup completed the ITU Çekirdek Pre-Incubation program and received $25,000 in AWS Credits from AWS Startups.",
+
+    // Skill Tags
+    skill_stained_glass: "Stained Glass",
+    skill_glass_design: "Glass Design",
+    skill_glass_processing: "Glass Processing",
+    skill_project_management: "Project Management",
+    skill_content_editing: "Content Editing",
+    skill_social_media: "Social Media",
+    skill_data_visualization: "Data Visualization",
+    skill_fintech: "FinTech",
+    skill_education: "ITU Industrial Design (2021–2026)",
+    skill_plugin_scripting: "Plugin Scripting",
+    skill_rest_apis: "RESTful APIs",
+    skill_system_design: "System Design",
+    skill_interaction_design: "Interaction Design",
+    skill_beyin_finance: "FinTech (Beyin Finance)",
 
     // About Section
     about_tag: "ABOUT ME",
     about_quote: "\"For me, design is a bridge between disciplines. I unify physical products, digital systems, and user experience around a single focus.\"",
-    about_p: "I am an Industrial Design student at Istanbul Technical University (ITU). Beyond product design, I specialize in interaction design, AWS serverless backend systems, Python/C++ CAD plugins, and mobile interfaces.",
-    about_awards_tag: "ACHIEVEMENTS & GRANTS",
+    about_p: "I am an Industrial Design student at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I develop software with Python and C++ and am proficient in the AWS services listed below.",
+    about_aws_tag: "AWS Services",
+    about_awards_tag: "ACHIEVEMENTS & SUPPORT",
     award_1: "★ 1st Place: 2019 Digital Game Competition (Mersin Technoscope)",
     award_2: "★ 2nd Place: 2022 ITU GameTech Hackathon (GoodJob Games - Memory Looper)",
     award_3: "★ 2022 ITU Çekirdek Pre-Incubation Program Acceptance (Beyin Finance)",
-    award_4: "★ $25,000 AWS Startups Equity-Free Grant",
+    award_4: "★ $25,000 in AWS Credits",
     award_5: "★ 2026 LimonCloud Financial AI Project Partnership",
 
     // Contact Section
