@@ -116,11 +116,6 @@ body {
   inline-size: 44px;
   aspect-ratio: 1;
   flex: none;
-  padding: 2px;
-  border: 1px solid #c3b5a3;
-  border-radius: 13px;
-  background: #fffdf8;
-  box-shadow: 2px 2px 0 #d65c20;
   transition: transform 180ms ease;
 }
 
@@ -216,7 +211,7 @@ body {
     border-radius: 17px;
   }
   .brand-logo { gap: 10px; }
-  .brand-portrait { inline-size: 37px; border-radius: 11px; }
+  .brand-portrait { inline-size: 37px; }
   .brand-portrait img { border-radius: 8px; }
   .brand-name { font-size: 1.13rem; }
   .brand-current:not(:empty) {
