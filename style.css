@@ -1335,6 +1335,64 @@ body {
   font-weight: 600;
 }
 
+.exp-company-meta {
+  margin-top: 4px;
+}
+
+.exp-roles {
+  --exp-role-gap: 22px;
+  --exp-role-marker-offset: 0.42rem;
+  display: grid;
+  gap: var(--exp-role-gap);
+  margin-top: 20px;
+  list-style: none;
+}
+
+.exp-role {
+  position: relative;
+  padding-inline-start: 22px;
+}
+
+.exp-role::before,
+.exp-role:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--exp-role-marker-offset);
+}
+
+.exp-role::before {
+  inset-inline-start: 0;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--color-oatmilk-card);
+}
+
+.exp-role--active::before {
+  border-color: var(--color-atomic-orange);
+  background: var(--color-atomic-orange);
+}
+
+.exp-role:not(:last-child)::after {
+  inset-inline-start: 4px;
+  inset-block-end: calc(0px - var(--exp-role-gap) - var(--exp-role-marker-offset));
+  width: 1px;
+  background: var(--border-color);
+}
+
+.exp-role .exp-header {
+  flex-flow: row wrap;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.exp-role-title {
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
 .exp-badge {
   font-family: var(--font-mono);
   font-size: 0.68rem;
