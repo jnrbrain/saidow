@@ -8,6 +8,7 @@ const PROJECTS = {
 
   "deniz-cam": {
     featuredImage: "box-edges",
+    omitHeroImage: true,
     section: "Tasarım & Yazılım",
     category: "Dijital Dönüşüm",
     title: "Deniz Cam — Siparişten Üretime",
@@ -64,7 +65,6 @@ const PROJECTS = {
     ],
     captions: [
       { alt: "Üstü açık cam kutunun 3B görünümünde numaralanmış dört üst kenar", text: "Ekip, 45° açıyla taşlanacak kenarları seçiyor. Seçilen kenarlar kutunun üzerinde turkuaz renkle gösteriliyor." },
-      { alt: "Döndürülebilen 3B cam kutu ve yüzey seçim paneli", text: "Kutu tasarımı. Her yüzey için malzeme ve kalınlık seçilebiliyor." },
       { alt: "Yeni sipariş formu ve cam ürünü kategorileri", text: "Sipariş girişi. Ekip, üretilecek ürünün kategorisini seçiyor." },
       { alt: "Dört cam yüzeyiyle listelenen kutu", text: "Ürün listesi. Kutuyu oluşturan parçalar siparişte ayrı ayrı görünüyor." },
       { alt: "Köşeleri yuvarlatılmış bir cam parçası ve ölçü alanları", text: "Parça önizlemesi. Ölçü değiştikçe camın dış hattı ve alanı güncelleniyor." },
@@ -75,7 +75,6 @@ const PROJECTS = {
     ],
     captions_en: [
       { alt: "3D view of an open glass box with four numbered top edges", text: "The team selects which edges to grind at a 45° angle. The preview highlights those edges in turquoise." },
-      { alt: "Rotatable 3D glass box with a face selection panel", text: "Box configuration. Each face can have its own material and thickness." },
       { alt: "New order form and glass product categories", text: "Order entry. The team starts by choosing which kind of glass product to make." },
       { alt: "Box listed with its four glass faces", text: "Order items. The parts that make up the box appear individually in the order." },
       { alt: "Rounded glass panel with dimension fields", text: "Part preview. Changes to dimensions update the outline and glass area." },
