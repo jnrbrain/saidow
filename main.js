@@ -283,6 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const grid = document.getElementById(bar.dataset.target);
       if (!grid) return;
       const cards = [...grid.querySelectorAll('.portfolio-item')];
+      let filterVersion = 0;
 
       bar.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-filter]');
@@ -290,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         bar.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
         const filter = btn.dataset.filter;
+        const currentVersion = ++filterVersion;
 
         cards.forEach((card, i) => {
           const show = filter === 'all' || (card.dataset.cat || '').split(' ').includes(filter);
@@ -298,13 +300,18 @@ document.addEventListener('DOMContentLoaded', () => {
             card.classList.add('is-filtering');
             card.style.transitionDelay = `${i * 40}ms`;
             requestAnimationFrame(() => requestAnimationFrame(() => {
+              if (currentVersion !== filterVersion) return;
               card.classList.remove('is-filtering');
-              setTimeout(() => { card.style.transitionDelay = ''; }, i * 40 + 350);
+              setTimeout(() => {
+                if (currentVersion === filterVersion) card.style.transitionDelay = '';
+              }, i * 40 + 350);
             }));
           } else {
             card.style.transitionDelay = '0ms';
             card.classList.add('is-filtering');
-            setTimeout(() => card.classList.add('is-hidden'), reducedMotion ? 0 : 260);
+            setTimeout(() => {
+              if (currentVersion === filterVersion) card.classList.add('is-hidden');
+            }, reducedMotion ? 0 : 260);
           }
         });
       });

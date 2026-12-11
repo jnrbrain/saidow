@@ -30,7 +30,8 @@ const TRANSLATIONS = {
     filter_product: "Ürün",
     filter_urban: "Mekan & Kent",
     filter_yacht: "Yat Tasarımı",
-    filter_manufacturing: "İmalat & Staj",
+    filter_manufacturing: "İmalat",
+    filter_internship: "Staj",
 
     // Design Project Items
     p_deniz_title: "Deniz Cam — Siparişten Üretime",
@@ -125,7 +126,7 @@ const TRANSLATIONS = {
     exp_erasmus_company: "Asociatia CPDIS · Genç Girişimciler İçin Erasmus",
     exp_erasmus_date: "Tem 2024 – Eyl 2024 · 3 ay",
     exp_erasmus_loc: "Bükreş, Romanya",
-    exp_erasmus_desc: "Erasmus for Young Entrepreneurs programı kapsamında sosyal medya yönetimi, veritabanı ve proje yönetimi üzerine çalışıldı. HE: Adriana Bebelea, IO: İstanbul Sanayi Odası.",
+    exp_erasmus_desc: "Erasmus for Young Entrepreneurs programı kapsamında veritabanı ve proje yönetimi üzerine çalışıldı. HE: Adriana Bebelea, IO: İstanbul Sanayi Odası.",
 
     exp_beyin_title: "Ekip Lideri & Etkileşim Tasarımcısı",
     exp_beyin_company: "Beyin Finance · İTÜ Çekirdek Ön Kuluçka",
@@ -147,8 +148,6 @@ const TRANSLATIONS = {
     skill_glass_design: "Cam Tasarımı",
     skill_glass_processing: "Cam İşleme",
     skill_project_management: "Proje Yönetimi",
-    skill_content_editing: "İçerik Düzenleme",
-    skill_social_media: "Sosyal Medya",
     skill_data_visualization: "Veri Görselleştirme",
     skill_fintech: "Finans Teknolojileri",
     skill_education: "İTÜ Endüstriyel Tasarım Yüksek Lisansı",
@@ -164,6 +163,7 @@ const TRANSLATIONS = {
     about_quote: "\"Benim için tasarım, disiplinler arasında bir köprüdür. Fiziksel ürünler, dijital sistemler ve kullanıcı deneyimini tek bir odakta buluşturuyorum.\"",
     about_p: "İstanbul Teknik Üniversitesi’nde (İTÜ) Endüstriyel Tasarım yüksek lisansı yapıyorum. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Projelerimde farklı programlama dillerini entegre ediyorum. Aşağıdaki bulut servisleri ve entegrasyonlarında yetkinim.",
     about_aws_tag: "AWS Servisleri",
+    about_aws_on_demand: "Talep Üzerine Hizmetler (On-Demand)",
     about_google_cloud_tag: "Firebase ve Google Cloud",
     about_payment_integrations: "Ödeme Entegrasyonları",
     about_cloud_messaging: "Cloud Messaging (Anlık Bildirimler)",
@@ -221,7 +221,8 @@ const TRANSLATIONS = {
     filter_product: "Product",
     filter_urban: "Space & Urban",
     filter_yacht: "Yacht Design",
-    filter_manufacturing: "Manufacturing & Internship",
+    filter_manufacturing: "Manufacturing",
+    filter_internship: "Internship",
 
     // Design Project Items
     p_deniz_title: "Deniz Cam — From Order to Production",
@@ -316,7 +317,7 @@ const TRANSLATIONS = {
     exp_erasmus_company: "Asociatia CPDIS · Erasmus for Young Entrepreneurs",
     exp_erasmus_date: "Jul 2024 – Sep 2024 · 3 mos",
     exp_erasmus_loc: "Bucharest, Romania",
-    exp_erasmus_desc: "Worked on social media management, database curation, and project management under Erasmus for Young Entrepreneurs. HE: Adriana Bebelea, IO: Istanbul Chamber of Industry.",
+    exp_erasmus_desc: "Worked on database curation and project management under Erasmus for Young Entrepreneurs. HE: Adriana Bebelea, IO: Istanbul Chamber of Industry.",
 
     exp_beyin_title: "Team Lead & Interaction Designer",
     exp_beyin_company: "Beyin Finance · ITU Çekirdek Pre-Incubation",
@@ -338,8 +339,6 @@ const TRANSLATIONS = {
     skill_glass_design: "Glass Design",
     skill_glass_processing: "Glass Processing",
     skill_project_management: "Project Management",
-    skill_content_editing: "Content Editing",
-    skill_social_media: "Social Media",
     skill_data_visualization: "Data Visualization",
     skill_fintech: "FinTech",
     skill_education: "MSc in Industrial Design at ITU",
@@ -355,6 +354,7 @@ const TRANSLATIONS = {
     about_quote: "\"For me, design is a bridge between disciplines. I unify products, digital systems, and user experience around a focus.\"",
     about_p: "I’m pursuing a master’s degree in Industrial Design at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I integrate multiple programming languages in my projects and am proficient in the cloud services and integrations listed below.",
     about_aws_tag: "AWS Services",
+    about_aws_on_demand: "On-Demand Services",
     about_google_cloud_tag: "Firebase and Google Cloud",
     about_payment_integrations: "Payment Integrations",
     about_cloud_messaging: "Cloud Messaging (Push Notifications)",
