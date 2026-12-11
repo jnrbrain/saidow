@@ -16,17 +16,14 @@ const TRANSLATIONS = {
     hero_subtitle: "Endüstriyel Tasarım disiplini ile Yazılım geliştirme gücünün buluştuğu dijital alanım.",
     hero_stat_projects: "Proje",
     hero_stat_awards: "Yarışma Ödülü",
-    hub_design_badge: "ENDÜSTRİYEL TASARIM",
     hub_design_title: "TASARIM",
     hub_design_desc: "Yat Tasarımı, Medikal Ürün Kiti, Parametrik Modelleme, DFM, Akıllı Armatür & Kent Mobilyaları",
     hub_design_cta: "Tasarım Projelerini İncele",
-    hub_code_badge: "YAZILIM & ETKİLEŞİM",
     hub_code_title: "YAZILIM",
     hub_code_desc: "Rhino CAD Eklenti Geliştirme, Algoritmik FinTech (Beyin Finance), Oyun Sistemleri & UI/UX",
     hub_code_cta: "Yazılım Projelerini İncele",
 
     // Design Section
-    design_tag: "01 / ENDÜSTRİYEL TASARIM",
     design_title: "Endüstriyel Ürün Tasarımlarım",
     design_desc: "İTÜ’de ve endüstride geliştirdiğim ürün, arayüz ve sistem tasarımları.",
     filter_all: "Tümü",
@@ -73,14 +70,13 @@ const TRANSLATIONS = {
     p_hivennel_desc: "Modüler altıgen ahşap evcil hayvan kulübesi ve çift kollu ledli masif ahşap masa lambası prototip çalışmaları.",
 
     // Code Section
-    code_tag: "02 / YAZILIM & ETKİLEŞİM",
     code_title: "Yazılım & İnteraktif Projeler",
     code_desc: "Üretim sistemleri, CAD eklentileri, bulut servisleri, finans teknolojileri ve oyunlar.",
     filter_cad: "CAD & Araçlar",
     filter_fintech: "FinTech",
     filter_game: "Oyun",
 
-    p_deniz_code_desc: "Cam üretiminde ekipleri birbirine bağlamak için .NET uygulamaları geliştiriyorum. Üretim verisini UNS ile düzenleyip MQTT ile uygulamalar ve makineler arasında paylaşmayı hedefliyorum.",
+    p_deniz_code_desc: "Cam üretiminde ekipleri birbirine bağlamak için .NET uygulamaları geliştiriyorum. Üretim verilerini UNS ile düzenliyorum. Hedefim, bir makinedeki iş tamamlandığında ilgili ekibin bunu uygulamada görebilmesi.",
     p_deniz_transformation_tag: "Dijital Dönüşüm",
     p_hull_cat: "Rhino CAD Eklentisi",
     p_hull_desc: "Rhinoceros 3D için Python ile geliştirdiğim, gemi/yat gövdelerini otomatik parametrik oluşturan ve anlık hidrostatik rapor üreten yazılım eklentisi.",
@@ -103,7 +99,6 @@ const TRANSLATIONS = {
     p_hackathon_badge: "2.lik Ödülü",
 
     // Experience Section
-    exp_tag: "03 / MESLEKİ DENEYİM",
     exp_title: "Profesyonel Deneyim",
     exp_desc: "Endüstriyel tasarım, girişimcilik ve uluslararası proje yönetimi deneyimlerim.",
     exp_intern_badge: "Staj",
@@ -117,7 +112,7 @@ const TRANSLATIONS = {
     exp_deniz_date: "Temmuz 2026’dan beri şirkette",
     exp_deniz_loc: "Kâğıthane, İstanbul, Türkiye · İş yerinde",
     exp_deniz_specialist_period: "Eki 2026 – Devam Ediyor",
-    exp_deniz_specialist_desc: "Cam üretimindeki iş akışlarını dijitalleştirmek için UI/UX tasarımı ile ihtiyaca özel yazılım geliştirmeyi bir araya getiriyorum. Üretim verilerini sistemler arasında paylaşmak için MQTT ve Unified Namespace (UNS) kullanıyorum.",
+    exp_deniz_specialist_desc: "Cam üretimindeki iş akışlarını dijitalleştirmek için UI/UX tasarımı ile ihtiyaca özel yazılım geliştirmeyi bir araya getiriyorum. Farklı ekiplerin aynı üretim verisini kullanabilmesi için verileri Unified Namespace (UNS) ile düzenliyorum.",
     exp_deniz_intern_title: "Endüstriyel Tasarım Stajyeri",
     exp_deniz_intern_period: "Tem 2026 – Eyl 2026 · 3 ay",
 
@@ -166,7 +161,6 @@ const TRANSLATIONS = {
     skill_beyin_finance: "Finans Teknolojileri (Beyin Finance)",
 
     // About Section
-    about_tag: "HAKKIMDA",
     about_quote: "\"Benim için tasarım, disiplinler arasında bir köprüdür. Fiziksel ürünler, dijital sistemler ve kullanıcı deneyimini tek bir odakta buluşturuyorum.\"",
     about_p: "İstanbul Teknik Üniversitesi’nde (İTÜ) Endüstriyel Tasarım yüksek lisansı yapıyorum. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Projelerimde farklı programlama dillerini entegre ediyorum. Aşağıdaki bulut servisleri ve entegrasyonlarında yetkinim.",
     about_aws_tag: "AWS Servisleri",
@@ -181,7 +175,6 @@ const TRANSLATIONS = {
     award_5: "★ 2026 LimonCloud Finansal AI Proje Ortaklığı",
 
     // Contact Section
-    contact_tag: "04 / İLETİŞİM & PROFİLLER",
     contact_title: "İletişime Geçin",
     contact_desc: "Yeni bir proje, iş birliği veya fikir alışverişi için doğrudan ulaşabilirsiniz.",
     contact_personal: "Kişisel E-Posta",
@@ -214,17 +207,14 @@ const TRANSLATIONS = {
     hero_subtitle: "My digital space where Industrial Design discipline meets Software Development power.",
     hero_stat_projects: "Projects",
     hero_stat_awards: "Awards",
-    hub_design_badge: "INDUSTRIAL DESIGN",
     hub_design_title: "DESIGN",
     hub_design_desc: "Yacht Design, Medical Care Kit, Parametric Modeling, DFM, Smart Faucet & Urban Furniture",
     hub_design_cta: "Explore Design Projects",
-    hub_code_badge: "SOFTWARE & INTERACTION",
     hub_code_title: "CODE",
     hub_code_desc: "Rhino CAD Plugin Development, Algorithmic FinTech (Beyin Finance), Game Systems & UI/UX",
     hub_code_cta: "Explore Code Projects",
 
     // Design Section
-    design_tag: "01 / INDUSTRIAL DESIGN",
     design_title: "Industrial Product Designs",
     design_desc: "Products, interfaces, and systems I’ve designed at Istanbul Technical University and in industry.",
     filter_all: "All",
@@ -271,14 +261,13 @@ const TRANSLATIONS = {
     p_hivennel_desc: "Modular hexagonal wooden pet kennel and dual-arm LED solid wood desk lamp prototype handcrafted from scratch.",
 
     // Code Section
-    code_tag: "02 / SOFTWARE & INTERACTION",
     code_title: "Software & Interactive Projects",
     code_desc: "Manufacturing systems, CAD plugins, cloud services, financial technology, and games.",
     filter_cad: "CAD & Tools",
     filter_fintech: "FinTech",
     filter_game: "Games",
 
-    p_deniz_code_desc: "I build .NET apps to connect teams in glass manufacturing. I’m designing how applications and machines can share production updates using MQTT and a Unified Namespace.",
+    p_deniz_code_desc: "I build .NET apps to connect teams in glass manufacturing. I organize production data in a Unified Namespace. My goal is for teams to see in their app when a machine finishes a job.",
     p_deniz_transformation_tag: "Digital Transformation",
     p_hull_cat: "Rhino CAD Plugin",
     p_hull_desc: "Python CAD plugin for Rhinoceros 3D that automatically generates parametric yacht hulls and produces real-time hydrostatic reports.",
@@ -301,7 +290,6 @@ const TRANSLATIONS = {
     p_hackathon_badge: "2nd Place Award",
 
     // Experience Section
-    exp_tag: "03 / PROFESSIONAL EXPERIENCE",
     exp_title: "Professional Experience",
     exp_desc: "My background in industrial design, tech entrepreneurship, and international project management.",
     exp_intern_badge: "Internship",
@@ -315,7 +303,7 @@ const TRANSLATIONS = {
     exp_deniz_date: "With the company since July 2026",
     exp_deniz_loc: "Kâğıthane, Istanbul, Türkiye · On-site",
     exp_deniz_specialist_period: "Oct 2026 – Present",
-    exp_deniz_specialist_desc: "I combine UI/UX design and custom software development to digitize glass manufacturing workflows. I use MQTT and a Unified Namespace (UNS) to share production data across systems.",
+    exp_deniz_specialist_desc: "I combine UI/UX design and custom software development to digitize glass manufacturing workflows. I organize production data in a Unified Namespace (UNS) so different teams can work with the same information.",
     exp_deniz_intern_title: "Industrial Design Intern",
     exp_deniz_intern_period: "Jul 2026 – Sep 2026 · 3 mos",
 
@@ -364,7 +352,6 @@ const TRANSLATIONS = {
     skill_beyin_finance: "FinTech (Beyin Finance)",
 
     // About Section
-    about_tag: "ABOUT ME",
     about_quote: "\"For me, design is a bridge between disciplines. I unify physical products, digital systems, and user experience around a single focus.\"",
     about_p: "I’m pursuing a master’s degree in Industrial Design at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I integrate multiple programming languages in my projects and am proficient in the cloud services and integrations listed below.",
     about_aws_tag: "AWS Services",
@@ -379,7 +366,6 @@ const TRANSLATIONS = {
     award_5: "★ 2026 LimonCloud Financial AI Project Partnership",
 
     // Contact Section
-    contact_tag: "04 / CONTACT & PROFILES",
     contact_title: "Get In Touch",
     contact_desc: "Feel free to reach out directly for project collaborations, inquiries, or ideas.",
     contact_personal: "Personal Email",

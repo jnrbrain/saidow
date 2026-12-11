@@ -5,7 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouch = window.matchMedia('(hover: none)').matches;
 
   initHubProjectLabels();
   initI18n();
@@ -14,11 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initFilters();
   initLightbox();
-
-  if (!reducedMotion && !isTouch) {
-    initCursor();
-    initMagnetic();
-  }
 
   function initHubProjectLabels() {
     document.querySelectorAll('.card-tags[data-project-grid]').forEach(list => {
@@ -373,52 +367,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---------- Custom cursor ----------
-  function initCursor() {
-    const dot = document.createElement('div');
-    const ring = document.createElement('div');
-    dot.className = 'cursor-dot';
-    ring.className = 'cursor-ring';
-    document.body.append(dot, ring);
-
-    let mx = -100, my = -100, rx = -100, ry = -100;
-
-    document.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx}px, ${my}px)`;
-    }, { passive: true });
-
-    (function follow() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(follow);
-    })();
-
-    const hoverables = 'a, button, .portfolio-item, .skill-pill';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverables)) ring.classList.add('cursor-ring--hover');
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverables)) ring.classList.remove('cursor-ring--hover');
-    });
-    document.addEventListener('mouseleave', () => { dot.style.opacity = 0; ring.style.opacity = 0; });
-    document.addEventListener('mouseenter', () => { dot.style.opacity = 1; ring.style.opacity = 1; });
-  }
-
-  // ---------- Magnetik butonlar ----------
-  function initMagnetic() {
-    const els = document.querySelectorAll('.contact-icon, .project-external, .filter-bar [data-filter]');
-    els.forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        el.style.transform = `translate(${dx * 5}px, ${dy * 5}px)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = '';
-      });
-    });
-  }
 });

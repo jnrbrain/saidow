@@ -99,8 +99,6 @@ body {
   outline-offset: 2px;
 }
 
-.navbar:hover ~ :is(.cursor-dot, .cursor-ring) { visibility: hidden; }
-
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -402,10 +400,6 @@ body {
     font-size: 1rem;
   }
 
-  .section-title {
-    font-size: clamp(1.8rem, 5vw, 2.4rem);
-  }
-
   .hub-container {
     grid-template-columns: 1fr;
   }
@@ -456,10 +450,6 @@ body {
   .filter-bar [data-filter] {
     font-size: 0.78rem;
     padding: 6px 14px;
-  }
-
-  .section-title {
-    font-size: 1.6rem;
   }
 
   .section-desc {
@@ -528,11 +518,6 @@ body {
   border-color: var(--color-atomic-orange);
 }
 
-.hub-card:nth-child(2) .card-badge {
-  color: #FFFFFF;
-  opacity: 0.9;
-}
-
 .hub-card:nth-child(2) .card-title {
   color: #FFFFFF;
 }
@@ -555,15 +540,6 @@ body {
   background: #FFFFFF;
   color: var(--color-atomic-orange);
   border-color: #FFFFFF;
-}
-
-.card-badge {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 2px;
-  color: var(--color-atomic-orange);
-  font-weight: 700;
-  margin-bottom: 16px;
 }
 
 .card-title {
@@ -641,16 +617,12 @@ body {
 
 .section-title {
   font-family: var(--font-condensed);
-  font-size: 2.8rem;
+  font-size: clamp(2rem, 6vw, 2.8rem);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
   color: var(--color-text-main);
-}
-
-#education .section-title {
-  font-size: clamp(2rem, 9vw, 2.8rem);
 }
 
 .section-desc {
@@ -752,48 +724,14 @@ body {
   border-bottom: 1.5px solid var(--border-color);
 }
 
-/* Hover overlay + "İncele" rozeti */
-.item-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(29, 28, 26, 0.55), transparent 55%);
-  opacity: 0;
-  transition: var(--transition-smooth);
-  pointer-events: none;
-  z-index: 1;
+/* Keep preview images clear and indicate the link beside its title. */
+.portfolio-item:is(:hover, :focus-visible, :active) .item-title {
+  color: #984015;
 }
 
-.item-media::before {
-  content: "İncele →";
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  z-index: 2;
-  background: var(--color-atomic-orange);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 6px 16px;
-  border-radius: 20px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: var(--transition-smooth);
-  pointer-events: none;
-}
-
-.portfolio-item:hover .item-media::after {
-  opacity: 1;
-}
-
-.portfolio-item:hover .item-media::before {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.portfolio-item:hover .item-title {
-  color: var(--color-atomic-orange);
+:is(.portfolio-item, .hub-card, .contact-card, .project-external, .filter-bar button):focus-visible {
+  outline: 2px solid #984015;
+  outline-offset: 3px;
 }
 
 .item-media img {
@@ -804,8 +742,9 @@ body {
   transition: var(--transition-smooth);
 }
 
-.portfolio-item:hover .item-media img {
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-item:hover .item-media img { transform: scale(1.025); }
+  .portfolio-item:is(:hover, :focus-visible) .item-title::after { transform: translateX(3px); }
 }
 
 .placeholder-art {
@@ -842,6 +781,10 @@ body {
 }
 
 .item-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   font-family: var(--font-condensed);
   font-size: 1.6rem;
   font-weight: 800;
@@ -849,6 +792,15 @@ body {
   margin: 4px 0 8px;
   color: var(--color-text-main);
   transition: color 0.3s ease;
+}
+
+.item-title::after {
+  content: "→";
+  content: "→" / "";
+  flex: none;
+  color: #984015;
+  font: 600 1rem/1 var(--font-main);
+  transition: transform 160ms ease-out;
 }
 
 .item-desc {
@@ -1292,57 +1244,6 @@ body {
 }
 
 /* ==========================================
-   CUSTOM CURSOR
-   ========================================== */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  border-radius: 50%;
-  z-index: 999;
-  transition: opacity 0.3s ease;
-}
-
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: var(--color-atomic-orange);
-}
-
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border: 1.5px solid var(--color-atomic-orange);
-  opacity: 0.6;
-  transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease,
-              background 0.3s ease, opacity 0.3s ease;
-}
-
-.cursor-ring--hover {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  opacity: 1;
-  background: rgba(233, 99, 26, 0.08);
-}
-
-@media (hover: none) {
-  .cursor-dot, .cursor-ring { display: none; }
-}
-
-/* Magnetik elementler: transform JS'ten geldiği için yumuşak dönüş */
-.contact-icon,
-.project-external,
-.filter-bar [data-filter] {
-  transition-property: all;
-  will-change: transform;
-}
-
-/* ==========================================
    REDUCED MOTION
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -1352,7 +1253,6 @@ body {
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .cursor-dot, .cursor-ring { display: none; }
   .reveal { opacity: 1; transform: none; }
 }
 
