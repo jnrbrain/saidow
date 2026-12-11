@@ -2,6 +2,9 @@ const TRANSLATIONS = {
   tr: {
     // Navigation
     nav_explore: "Keşfet",
+    nav_sections: "Bölümler",
+    nav_menu: "Bölüm menüsü",
+    nav_language: "Dil",
     nav_design: "Tasarım",
     nav_code: "Yazılım",
     nav_experience: "Deneyim",
@@ -197,6 +200,9 @@ const TRANSLATIONS = {
   en: {
     // Navigation
     nav_explore: "Explore",
+    nav_sections: "Sections",
+    nav_menu: "Section menu",
+    nav_language: "Language",
     nav_design: "Design",
     nav_code: "Code",
     nav_experience: "Experience",

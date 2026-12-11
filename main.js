@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initHubProjectLabels();
   initI18n();
-  initScrollSpy();
   initNavbar();
   initReveal();
   initCounters();
@@ -72,6 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btnTr && btnEn) {
         btnTr.classList.toggle('active', lang === 'tr');
         btnEn.classList.toggle('active', lang === 'en');
+        btnTr.setAttribute('aria-pressed', String(lang === 'tr'));
+        btnEn.setAttribute('aria-pressed', String(lang === 'en'));
       }
 
       // data-i18n elementlerini güncelle
@@ -80,6 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (TRANSLATIONS[lang][key]) {
           el.textContent = TRANSLATIONS[lang][key];
         }
+      });
+      document.querySelectorAll('[data-i18n-label]').forEach(el => {
+        el.setAttribute('aria-label', TRANSLATIONS[lang][el.dataset.i18nLabel]);
       });
 
       // Dinamik project.html içeriği varsa güncelle
@@ -98,44 +102,109 @@ document.addEventListener('DOMContentLoaded', () => {
     setLang(currentLang);
   }
 
-  // ---------- Navbar scroll-spy (index) ----------
-  function initScrollSpy() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    if (!sections.length) return;
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        if (pageYOffset >= section.offsetTop - 200) {
-          current = section.getAttribute('id');
-        }
-      });
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-      });
-    }, { passive: true });
-  }
-
-  // ---------- Navbar shrink + scroll progress ----------
+  // ---------- Section navigation ----------
   function initNavbar() {
     const navbar = document.querySelector('.navbar');
     if (!navbar) return;
 
-    const progress = document.createElement('div');
-    progress.className = 'scroll-progress';
-    document.body.appendChild(progress);
+    const nav = navbar.querySelector('.nav-links');
+    const links = [...nav.querySelectorAll('.nav-link')];
+    const toggle = navbar.querySelector('.nav-toggle');
+    const label = navbar.querySelector('.brand-current');
+    const compact = matchMedia('(max-width: 960px)');
+    const sections = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+      .filter(item => item.section);
+    const projectSection = document.getElementById('back-link')?.hash;
+    const projectLink = links.find(link => link.hash === projectSection);
+    let current;
+    let frame;
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    navbar.classList.add('nav-ready');
 
-    let ticking = false;
-    const update = () => {
-      navbar.classList.toggle('navbar--scrolled', window.scrollY > 50);
+    function positionIndicator() {
+      if (compact.matches || !current) return;
+      nav.style.setProperty('--tab-left', `${current.offsetLeft}px`);
+      nav.style.setProperty('--tab-width', `${current.offsetWidth}px`);
+      nav.classList.add('has-indicator');
+    }
+
+    function update() {
+      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-      ticking = false;
+      const scroll = window.scrollY;
+      const progress = max > 0 ? Math.min(1, Math.max(0, scroll / max)) : 0;
+      const threshold = navbar.getBoundingClientRect().bottom + 32;
+      let next = projectLink || links[0];
+      for (const { section, link } of sections) {
+        if (section.getBoundingClientRect().top > threshold) break;
+        next = link;
+      }
+      if (sections.length && max > 0 && scroll >= max - 2) next = sections[sections.length - 1].link;
+      navbar.style.setProperty('--reading-progress', progress);
+      if (next === current) return;
+      current?.removeAttribute('aria-current');
+      current = next;
+      current.setAttribute('aria-current', 'location');
+      label.textContent = current.textContent;
+      label.dataset.i18n = current.dataset.i18n;
+      positionIndicator();
+    }
+
+    function queueUpdate() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function setOpen(open) {
+      navbar.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', () => {
+      const open = !navbar.classList.contains('menu-open');
+      setOpen(open);
+      if (open) {
+        nav.scrollTop = current.offsetTop - (nav.clientHeight - current.offsetHeight) / 2;
+        current.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navbar.classList.contains('menu-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    function dismissOutside(event) {
+      if (navbar.classList.contains('menu-open') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('.nav-link');
+      if (!link || !navbar.classList.contains('menu-open')) return;
+      setOpen(false);
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
+    compact.addEventListener('change', () => {
+      setOpen(false);
+      positionIndicator();
+    });
+    const layoutChanged = () => {
+      positionIndicator();
+      queueUpdate();
     };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(layoutChanged);
+      [document.body, nav, ...links].forEach(el => observer.observe(el));
+    }
+    window.addEventListener('resize', layoutChanged);
+    window.addEventListener('pageshow', layoutChanged);
+    window.addEventListener('scroll', queueUpdate, { passive: true });
     update();
   }
 
@@ -339,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Magnetik butonlar ----------
   function initMagnetic() {
-    const els = document.querySelectorAll('.btn-contact, .contact-icon, .project-external, .filter-bar [data-filter]');
+    const els = document.querySelectorAll('.contact-icon, .project-external, .filter-bar [data-filter]');
     els.forEach(el => {
       el.addEventListener('mousemove', (e) => {
         const r = el.getBoundingClientRect();

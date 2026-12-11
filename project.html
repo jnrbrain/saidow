@@ -13,30 +13,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=20.5">
+  <link rel="stylesheet" href="style.css?v=21.0">
 </head>
 <body>
   <div class="bg-grid"></div>
 
   <!-- Header / Navigation -->
   <header class="navbar">
-    <a href="index.html" class="brand-logo">
-      <span class="brand-name">SAİD ULUDAĞ</span>
+    <a href="index.html#hub" class="brand-logo">
+      <span class="brand-portrait"><img src="assets/img/said-uludag.webp" width="144" height="144" alt=""></span>
+      <span class="brand-text">
+        <span class="brand-name">SAİD ULUDAĞ</span>
+        <span class="brand-current" aria-hidden="true"></span>
+      </span>
     </a>
-    <div class="nav-right">
-      <nav class="nav-links">
-        <a href="index.html#hub" class="nav-link" data-i18n="nav_explore">Keşfet</a>
-        <a href="index.html#design" class="nav-link" data-i18n="nav_design">Design</a>
-        <a href="index.html#code" class="nav-link" data-i18n="nav_code">Code</a>
-        <a href="index.html#about" class="nav-link" data-i18n="nav_about">Hakkımda</a>
-        <a href="index.html#contact" class="nav-link btn-contact" data-i18n="nav_contact">İletişim</a>
-      </nav>
-      <div class="lang-switch">
-        <button id="lang-tr" class="lang-btn active" aria-label="Türkçe">TR</button>
-        <span class="lang-divider">/</span>
-        <button id="lang-en" class="lang-btn" aria-label="English">EN</button>
-      </div>
+    <nav class="nav-links" id="section-navigation" aria-label="Bölümler" data-i18n-label="nav_sections">
+      <a href="index.html#hub" class="nav-link" data-i18n="nav_explore">Keşfet</a>
+      <a href="index.html#design" class="nav-link" data-i18n="nav_design">Tasarım</a>
+      <a href="index.html#code" class="nav-link" data-i18n="nav_code">Yazılım</a>
+      <a href="index.html#experience" class="nav-link" data-i18n="nav_experience">Deneyim</a>
+      <a href="index.html#education" class="nav-link" data-i18n="edu_title">Eğitim</a>
+      <a href="index.html#about" class="nav-link" data-i18n="nav_about">Hakkımda</a>
+      <a href="index.html#contact" class="nav-link" data-i18n="nav_contact">İletişim</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Dil" data-i18n-label="nav_language">
+      <button type="button" id="lang-tr" class="lang-btn active" aria-label="Türkçe" aria-pressed="true">TR</button>
+      <button type="button" id="lang-en" class="lang-btn" aria-label="English" aria-pressed="false">EN</button>
     </div>
+    <button type="button" class="nav-toggle" aria-label="Bölüm menüsü" data-i18n-label="nav_menu" aria-expanded="false" aria-controls="section-navigation">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
   </header>
 
   <!-- Project Detail -->
@@ -67,7 +73,7 @@
     <p>© 2026 Said Uludağ. Tüm hakları saklıdır. — <a href="https://saidow.com">saidow.com</a></p>
   </footer>
 
-  <script src="i18n.js?v=2.5"></script>
+  <script src="i18n.js?v=2.6"></script>
   <script src="projects.js?v=1.2"></script>
   <script>
     (function () {
@@ -194,6 +200,6 @@
       if (nextEl) nextEl.href = 'project.html?id=' + next;
     })();
   </script>
-  <script src="main.js?v=14.1"></script>
+  <script src="main.js?v=15.0"></script>
 </body>
 </html>
