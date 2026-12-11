@@ -70,7 +70,8 @@ const PROJECTS = {
       { alt: "Köşeleri yuvarlatılmış bir cam parçası ve ölçü alanları", text: "Parça önizlemesi. Ölçü değiştikçe camın dış hattı ve alanı güncelleniyor." },
       { alt: "Düz ve kavisli bölümleri işaretlenmiş bir cam kenarı", text: "Rodaj seçimi. Ekip, her kenarda hangi düzeltme ve parlatma işleminin uygulanacağını belirleyebiliyor." },
       { alt: "Kutu ve bileşenlerini listeleyen yazdırılabilir sipariş formu", text: "Sipariş formu. Ürün ve malzeme seçimleri tek belgede toplanıyor." },
-      { alt: "Kesim ölçülerini ve işlem adımlarını listeleyen imalathane formu", text: "İmalathane formu. Her parçanın kesim ölçüsü, malzemesi ve gerekli işlemleri listeleniyor." }
+      { alt: "Kesim ölçülerini ve işlem adımlarını listeleyen imalathane formu", text: "İmalathane formu. Her parçanın kesim ölçüsü, malzemesi ve gerekli işlemleri listeleniyor." },
+      { alt: "205 × 300 × 50 mm kutunun 3B önizlemesi ve sol yüzeyin malzeme ayarları", text: "Bu örnekte kutunun sol yüzeyi için 4 mm Flotal ayna seçilmiş. Modeldeki numaralar, listeden seçilen kenarların yerini gösteriyor." }
     ],
     captions_en: [
       { alt: "3D view of an open glass box with four numbered top edges", text: "The team selects which edges to grind at a 45° angle. The preview highlights those edges in turquoise." },
@@ -80,9 +81,10 @@ const PROJECTS = {
       { alt: "Rounded glass panel with dimension fields", text: "Part preview. Changes to dimensions update the outline and glass area." },
       { alt: "Glass outline with straight and curved edges highlighted", text: "Edge finishing. The team can specify how each edge should be ground or polished." },
       { alt: "Printable order form listing a box and its parts", text: "Order form. Product and material choices are collected in one document." },
-      { alt: "Workshop sheet listing cut dimensions and finishing steps", text: "Workshop sheet. It lists each part’s cut size, material, and required operations." }
+      { alt: "Workshop sheet listing cut dimensions and finishing steps", text: "Workshop sheet. It lists each part’s cut size, material, and required operations." },
+      { alt: "3D preview of a 205 × 300 × 50 mm box with material settings for its left panel", text: "The left panel uses a 4 mm Flotal mirror. The numbers on the model show which edges correspond to the options in the list." }
     ],
-    images: 6
+    images: 7
   },
 
   /* ---------- DESIGN ---------- */
