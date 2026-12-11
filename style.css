@@ -427,7 +427,7 @@ body {
 /* Triple Hub Container (Ref3 Notched Cards) */
 .hub-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 24px;
 }
 
@@ -604,6 +604,10 @@ body {
   letter-spacing: 0.5px;
   margin-bottom: 8px;
   color: var(--color-text-main);
+}
+
+#education .section-title {
+  font-size: clamp(2rem, 9vw, 2.8rem);
 }
 
 .section-desc {

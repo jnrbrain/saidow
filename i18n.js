@@ -135,6 +135,15 @@ const TRANSLATIONS = {
     exp_beyin_loc: "İstanbul, Türkiye",
     exp_beyin_desc: "Kullanıcıların finansal piyasalarda daha bilinçli kararlar almasına yardımcı olan teknoloji odaklı FinTech girişimi. Teknik göstergeler, algoritmik sinyaller ve veri görselleştirme araçları geliştiriyoruz. İTÜ Çekirdek Ön Kuluçka programını tamamladık ve AWS Startups’tan 25.000 ABD doları değerinde AWS kredisi aldık.",
 
+    // Education Section
+    edu_title: "Eğitim",
+    edu_itu: "İstanbul Teknik Üniversitesi",
+    edu_msc: "Endüstriyel Tasarım Yüksek Lisansı",
+    edu_in_progress: "Devam Ediyor",
+    edu_msc_period: "Eyl 2026 – Ağu 2028 (beklenen)",
+    edu_bsc: "Endüstriyel Tasarım Lisansı",
+    edu_club: "Peyzaj Mimarlığı Kulübü Denetim Kurulu Üyesi · 2023–2024",
+
     // Skill Tags
     skill_stained_glass: "Vitray",
     skill_glass_design: "Cam Tasarımı",
@@ -156,7 +165,7 @@ const TRANSLATIONS = {
     // About Section
     about_tag: "HAKKIMDA",
     about_quote: "\"Benim için tasarım, disiplinler arasında bir köprüdür. Fiziksel ürünler, dijital sistemler ve kullanıcı deneyimini tek bir odakta buluşturuyorum.\"",
-    about_p: "İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Projelerimde farklı programlama dillerini entegre ediyorum. Aşağıdaki bulut servisleri ve entegrasyonlarında yetkinim.",
+    about_p: "İstanbul Teknik Üniversitesi’nde (İTÜ) Endüstriyel Tasarım yüksek lisansı yapıyorum. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Projelerimde farklı programlama dillerini entegre ediyorum. Aşağıdaki bulut servisleri ve entegrasyonlarında yetkinim.",
     about_aws_tag: "AWS Servisleri",
     about_google_cloud_tag: "Firebase ve Google Cloud",
     about_payment_integrations: "Ödeme Entegrasyonları",
@@ -321,6 +330,15 @@ const TRANSLATIONS = {
     exp_beyin_loc: "Istanbul, Turkey",
     exp_beyin_desc: "Tech-driven FinTech startup helping traders make smarter financial decisions. Developed AWS backend, algorithmic signal tools, and data visualizations. The startup completed the ITU Çekirdek Pre-Incubation program and received $25,000 in AWS Credits from AWS Startups.",
 
+    // Education Section
+    edu_title: "Education",
+    edu_itu: "Istanbul Technical University",
+    edu_msc: "MSc in Industrial Design",
+    edu_in_progress: "In Progress",
+    edu_msc_period: "Sep 2026 – Aug 2028 (expected)",
+    edu_bsc: "BSc in Industrial Design",
+    edu_club: "Audit Board Member, Landscape Architecture Club · 2023–2024",
+
     // Skill Tags
     skill_stained_glass: "Stained Glass",
     skill_glass_design: "Glass Design",
@@ -342,7 +360,7 @@ const TRANSLATIONS = {
     // About Section
     about_tag: "ABOUT ME",
     about_quote: "\"For me, design is a bridge between disciplines. I unify physical products, digital systems, and user experience around a single focus.\"",
-    about_p: "I am an Industrial Design student at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I integrate multiple programming languages in my projects and am proficient in the cloud services and integrations listed below.",
+    about_p: "I’m pursuing a master’s degree in Industrial Design at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I integrate multiple programming languages in my projects and am proficient in the cloud services and integrations listed below.",
     about_aws_tag: "AWS Services",
     about_google_cloud_tag: "Firebase and Google Cloud",
     about_payment_integrations: "Payment Integrations",

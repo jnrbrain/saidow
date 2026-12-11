@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none)').matches;
 
+  initHubProjectLabels();
   initI18n();
   initScrollSpy();
   initNavbar();
@@ -18,6 +19,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!reducedMotion && !isTouch) {
     initCursor();
     initMagnetic();
+  }
+
+  function initHubProjectLabels() {
+    document.querySelectorAll('.card-tags[data-project-grid]').forEach(list => {
+      const grid = document.getElementById(list.dataset.projectGrid);
+      if (!grid) return;
+
+      grid.querySelectorAll('.item-title').forEach(title => {
+        const label = document.createElement('li');
+        const { hubLabel, i18n } = title.dataset;
+        label.textContent = hubLabel || title.textContent.trim();
+        if (!hubLabel && i18n) label.dataset.i18n = i18n;
+        list.appendChild(label);
+      });
+    });
   }
 
   // ---------- i18n & Language Switcher ----------
