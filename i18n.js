@@ -109,7 +109,7 @@ const TRANSLATIONS = {
     exp_deniz_date: "Temmuz 2026’dan beri şirkette",
     exp_deniz_loc: "Kâğıthane, İstanbul, Türkiye · İş yerinde",
     exp_deniz_specialist_period: "Eki 2026 – Devam Ediyor",
-    exp_deniz_specialist_desc: "Cam üretimindeki iş akışlarını dijitalleştirmek için UI/UX tasarımı ile ihtiyaca özel yazılım geliştirmeyi bir araya getiriyorum.",
+    exp_deniz_specialist_desc: "Cam üretimindeki iş akışlarını dijitalleştirmek için UI/UX tasarımı ile ihtiyaca özel yazılım geliştirmeyi bir araya getiriyorum. Üretim verilerini sistemler arasında paylaşmak için MQTT ve Unified Namespace (UNS) kullanıyorum.",
     exp_deniz_intern_title: "Endüstriyel Tasarım Stajyeri",
     exp_deniz_intern_period: "Tem 2026 – Eyl 2026 · 3 ay",
 
@@ -151,8 +151,11 @@ const TRANSLATIONS = {
     // About Section
     about_tag: "HAKKIMDA",
     about_quote: "\"Benim için tasarım, disiplinler arasında bir köprüdür. Fiziksel ürünler, dijital sistemler ve kullanıcı deneyimini tek bir odakta buluşturuyorum.\"",
-    about_p: "İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Python ve C++ ile yazılım geliştiriyorum ve aşağıdaki AWS servislerini etkin kullanıyorum.",
+    about_p: "İstanbul Teknik Üniversitesi (İTÜ) Endüstriyel Tasarım bölümü öğrencisiyim. Ürün geliştirme, sistem tasarımı, etkileşim tasarımı ve mobil arayüzler üzerine çalışıyorum. Projelerimde farklı programlama dillerini entegre ediyorum. Aşağıdaki bulut servisleri ve entegrasyonlarında yetkinim.",
     about_aws_tag: "AWS Servisleri",
+    about_google_cloud_tag: "Firebase ve Google Cloud",
+    about_payment_integrations: "Ödeme Entegrasyonları",
+    about_cloud_messaging: "Cloud Messaging (Anlık Bildirimler)",
     about_awards_tag: "BAŞARILAR & DESTEKLER",
     award_1: "★ 1.lik: 2019 \"Fikrinle Yürü Fikrinle Büyü\" Dijital Oyun Yarışması (Mersin Technoscope)",
     award_2: "★ 2.lik: 2022 İTÜ GameTech Hackathon (GoodJob Games - Memory Looper)",
@@ -286,7 +289,7 @@ const TRANSLATIONS = {
     exp_deniz_date: "With the company since July 2026",
     exp_deniz_loc: "Kâğıthane, Istanbul, Türkiye · On-site",
     exp_deniz_specialist_period: "Oct 2026 – Present",
-    exp_deniz_specialist_desc: "I combine UI/UX design and custom software development to digitize glass manufacturing workflows.",
+    exp_deniz_specialist_desc: "I combine UI/UX design and custom software development to digitize glass manufacturing workflows. I use MQTT and a Unified Namespace (UNS) to share production data across systems.",
     exp_deniz_intern_title: "Industrial Design Intern",
     exp_deniz_intern_period: "Jul 2026 – Sep 2026 · 3 mos",
 
@@ -328,8 +331,11 @@ const TRANSLATIONS = {
     // About Section
     about_tag: "ABOUT ME",
     about_quote: "\"For me, design is a bridge between disciplines. I unify physical products, digital systems, and user experience around a single focus.\"",
-    about_p: "I am an Industrial Design student at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I develop software with Python and C++ and am proficient in the AWS services listed below.",
+    about_p: "I am an Industrial Design student at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I integrate multiple programming languages in my projects and am proficient in the cloud services and integrations listed below.",
     about_aws_tag: "AWS Services",
+    about_google_cloud_tag: "Firebase and Google Cloud",
+    about_payment_integrations: "Payment Integrations",
+    about_cloud_messaging: "Cloud Messaging (Push Notifications)",
     about_awards_tag: "ACHIEVEMENTS & SUPPORT",
     award_1: "★ 1st Place: 2019 Digital Game Competition (Mersin Technoscope)",
     award_2: "★ 2nd Place: 2022 ITU GameTech Hackathon (GoodJob Games - Memory Looper)",
