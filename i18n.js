@@ -204,7 +204,7 @@ const TRANSLATIONS = {
 
     // Hero / Hub
     hero_title: "Design & Code",
-    hero_subtitle: "My digital space where Industrial Design discipline meets Software Development power.",
+    hero_subtitle: "For me, design is a bridge between disciplines. I unify products, digital systems, and user experience around a focus.",
     hero_stat_projects: "Projects",
     hero_stat_awards: "Awards",
     hub_design_title: "DESIGN",
@@ -352,7 +352,7 @@ const TRANSLATIONS = {
     skill_beyin_finance: "FinTech (Beyin Finance)",
 
     // About Section
-    about_quote: "\"For me, design is a bridge between disciplines. I unify physical products, digital systems, and user experience around a single focus.\"",
+    about_quote: "\"For me, design is a bridge between disciplines. I unify products, digital systems, and user experience around a focus.\"",
     about_p: "I’m pursuing a master’s degree in Industrial Design at Istanbul Technical University (ITU). My work spans product development, system design, interaction design, and mobile interfaces. I integrate multiple programming languages in my projects and am proficient in the cloud services and integrations listed below.",
     about_aws_tag: "AWS Services",
     about_google_cloud_tag: "Firebase and Google Cloud",
