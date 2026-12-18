@@ -15,7 +15,7 @@ const TRANSLATIONS = {
 
     // Hero / Hub
     hero_title: "Tasarım & Yazılım",
-    hero_subtitle: "Endüstriyel Tasarım disiplini ile Yazılım geliştirme gücünün buluştuğu dijital alanım.",
+    hero_subtitle: "Benim için tasarım, disiplinler arasında bir köprüdür. Ürünleri, dijital sistemleri ve kullanıcı deneyimini tek bir odak noktası etrafında birleştiriyorum.",
     hero_stat_projects: "Proje",
     hero_stat_awards: "Yarışma Ödülü",
     hub_design_title: "TASARIM",
@@ -219,7 +219,7 @@ const TRANSLATIONS = {
 
     // Hero / Hub
     hero_title: "Design & Code",
-    hero_subtitle: "For me, design is a bridge between disciplines. I unify products, digital systems, and user experience around a focus.",
+    hero_subtitle: "To me, design is a bridge between disciplines. I bring products, digital systems, and user experience together around a single point of focus.",
     hero_stat_projects: "Projects",
     hero_stat_awards: "Awards",
     hub_design_title: "DESIGN",
