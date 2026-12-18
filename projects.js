@@ -35,7 +35,7 @@ const PROJECTS = {
         heading: "ERP, arayüz ve birimler arası akış",
         paragraphs: [
           "Arayüz ve kullanıcı deneyimini her birimin görevine göre kuruyorum: ofiste hızlı giriş ve onay, atölyede net parça talimatı, sahada kolay durum güncellemesi. Deniz Cam’da bu akışı destekleyen .NET uygulamaları geliştiriyorum.",
-          "ERP’yi sipariş, ürün, malzeme, üretim ve teslimat bilgisini ortak kayıtlarda buluşturan iş sistemi olarak tasarlıyorum. Tasarlanan akışta satış sipariş açar, ofis ve planlama bilgiyi doğrular, atölye üretim adımlarını görür; saha ve montaj ekipleri ilerlemeyi aynı kayıttan izler. Google Firebase tabanlı servis kullanıcı girişi ve yedeklemeyi destekliyor."
+          "ERP’yi sipariş, ürün, malzeme, üretim ve teslimat bilgisini ortak kayıtlarda buluşturan iş sistemi olarak tasarlıyorum. Satış ekibi müşteriden gelen siparişleri sisteme kaydeder. Ofis ekibi, teknik çizimleri ve sahadan gelen ölçü ya da çizimleri inceleyerek ürün geliştirme sürecini yürütür. Alüminyum profil ekibi ise üründe kullanılacak profillerin seçimi ve hazırlığına ilişkin bilgileri sürece ekler. Atölye, onaylanan ürün bilgileriyle imalat adımlarını takip eder; saha ve montaj ekipleri ölçüleri ve işin durumunu aynı sistemde güncel tutar. Cloud tabanlı servis kullanıcı girişini ve verilerin yedeklenmesini destekler."
         ]
       },
       {
@@ -58,7 +58,7 @@ const PROJECTS = {
         heading: "ERP, interfaces, and connected teams",
         paragraphs: [
           "I shape the interface around each team’s tasks: quick entry and approvals in the office, clear part instructions in the workshop, and simple status updates in the field. For Deniz Cam, I’m building .NET applications to support this flow.",
-          "I design ERP as a business system that keeps orders, products, materials, production, and delivery in shared records. In the planned flow, sales opens an order, the office and planners check it, the workshop sees production steps, and field and installation teams update progress on the same record. A Google Firebase service supports sign-in and backups."
+          "I design ERP as a business system that keeps orders, products, materials, production, and delivery information in shared records. The sales team records customer orders. The office team develops products by reviewing technical drawings and measurements or drawings received from the field. The aluminum profile team adds preparation details for the profiles used in each product. The workshop follows the approved product information, while field and installation teams keep measurements and job status up to date in the same system. A cloud-based service supports sign-in and data backups."
         ]
       },
       {

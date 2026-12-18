@@ -3,11 +3,11 @@ import { WHATSAPP_NUMBER } from './site-config.js';
 const DEPARTMENT_LABELS = {
     tr: {
         accounting: 'Muhasebe', sales: 'Satış', office: 'Ofis',
-        workshop: 'İmalathane', field: 'Saha', assembly: 'Montaj'
+        'aluminum-profile': 'Alüminyum Profil', workshop: 'İmalathane', field: 'Saha', assembly: 'Montaj'
     },
     en: {
         accounting: 'Accounting', sales: 'Sales', office: 'Office',
-        workshop: 'Workshop', field: 'Field', assembly: 'Assembly'
+        'aluminum-profile': 'Aluminum Profile Team', workshop: 'Workshop', field: 'Field', assembly: 'Assembly'
     }
 };
 const STATUS_LABELS = {

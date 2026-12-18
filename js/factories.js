@@ -1,4 +1,4 @@
-export const DEPARTMENTS = ['accounting', 'sales', 'office', 'workshop', 'field', 'assembly'];
+export const DEPARTMENTS = ['accounting', 'sales', 'office', 'aluminum-profile', 'workshop', 'field', 'assembly'];
 // Add factory records here. The commented shape below is an entry template,
 // not a published or measured case study.
 export const FACTORIES = [
@@ -9,7 +9,7 @@ export const FACTORIES = [
         sector: { tr: 'Cam üretimi ve dekorasyonu', en: 'Glass manufacturing and decoration' },
         location: { tr: 'Kâğıthane, İstanbul', en: 'Kâğıthane, Istanbul' },
         status: 'case-study',
-        coveredDepartments: ['accounting', 'sales', 'office', 'workshop', 'field', 'assembly'],
+        coveredDepartments: ['accounting', 'sales', 'office', 'aluminum-profile', 'workshop', 'field', 'assembly'],
         summary: {
             tr: 'Deniz Cam’da özel siparişleri atölye talimatlarına bağlayan ERP akışı ve kullanıcı ekranları üzerine çalışıyorum.',
             en: 'I’m designing the ERP workflow and team interfaces that carry Deniz Cam’s custom orders into workshop instructions.'
@@ -30,8 +30,8 @@ export const FACTORIES = [
         },
         uiUx: {
             overview: {
-                tr: 'Satış ve ofis ekibinin sipariş oluşturduğu, atölyenin ise parçaları ve işlemleri açıkça görebildiği ekranlar tasarlıyorum.',
-                en: 'I design screens where sales and office teams enter orders and workshop teams can clearly see parts and required operations.'
+                tr: 'Satış ekibinin sipariş girdiği, ofisin çizimler üzerinden ürün geliştirdiği, alüminyum profil ekibinin hazırlık bilgilerini paylaştığı ve atölyenin üretim talimatlarını izlediği ekranlar tasarlıyorum.',
+                en: 'I design screens for sales to enter orders, the office to develop products from drawings, the aluminum profile team to share preparation details, and the workshop to follow production instructions.'
             },
             screensAndFlows: [{
                     tr: 'Cam ürününü yapılandırma, ölçüleri düzenleme ve 3B önizlemede kontrol etme akışı.',
