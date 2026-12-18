@@ -1033,7 +1033,7 @@ body {
   border-bottom: 1.5px solid var(--border-color);
 }
 
-/* Keep preview images clear and indicate the link beside its title. */
+/* Keep preview images clear and give the full card a consistent hover state. */
 .portfolio-item:is(:hover, :focus-visible, :active) .item-title {
   color: #984015;
 }
@@ -1058,7 +1058,6 @@ body {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portfolio-item:hover .item-media img { transform: scale(1.025); }
-  .portfolio-item:is(:hover, :focus-visible) .item-title::after { transform: translateX(3px); }
 }
 
 .placeholder-art {
@@ -1095,10 +1094,7 @@ body {
 }
 
 .item-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  display: block;
   font-family: var(--font-condensed);
   font-size: 1.6rem;
   font-weight: 800;
@@ -1106,15 +1102,6 @@ body {
   margin: 4px 0 8px;
   color: var(--color-text-main);
   transition: color 0.3s ease;
-}
-
-.item-title::after {
-  content: "→";
-  content: "→" / "";
-  flex: none;
-  color: #984015;
-  font: 600 1rem/1 var(--font-main);
-  transition: transform 160ms ease-out;
 }
 
 .item-desc {
