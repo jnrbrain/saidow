@@ -79,7 +79,7 @@ const TRANSLATIONS = {
     filter_fintech: "FinTech",
     filter_game: "Oyun",
 
-    p_deniz_code_desc: "Cam üretiminde ekipleri birbirine bağlamak için .NET uygulamaları geliştiriyorum. Üretim verilerini UNS ile düzenliyorum. Hedefim, bir makinedeki iş tamamlandığında ilgili ekibin bunu uygulamada görebilmesi.",
+    p_deniz_code_desc: "Cam üretimindeki sipariş ve üretim akışlarını .NET uygulamaları ve ortak API üzerinden dijitalleştiriyorum.",
     p_deniz_transformation_tag: "Dijital Dönüşüm",
     p_hull_cat: "Rhino CAD Eklentisi",
     p_hull_desc: "Rhinoceros 3D için Python ile geliştirdiğim, gemi/yat gövdelerini otomatik parametrik oluşturan ve anlık hidrostatik rapor üreten yazılım eklentisi.",
@@ -115,7 +115,7 @@ const TRANSLATIONS = {
     exp_deniz_date: "Temmuz 2026’dan beri şirkette",
     exp_deniz_loc: "Kâğıthane, İstanbul, Türkiye · İş yerinde",
     exp_deniz_specialist_period: "Eki 2026 – Devam Ediyor",
-    exp_deniz_specialist_desc: "Cam üretimindeki iş akışlarını dijitalleştirmek için UI/UX tasarımı ile ihtiyaca özel yazılım geliştirmeyi bir araya getiriyorum. Farklı ekiplerin aynı üretim verisini kullanabilmesi için verileri Unified Namespace (UNS) ile düzenliyorum.",
+    exp_deniz_specialist_desc: "Cam üretimindeki sipariş ve imalat akışlarını arayüz tasarımı ve ihtiyaca özel yazılımla dijitalleştiriyorum. Ortak API, ekiplerin sipariş ve üretim bilgisini aynı sistemde kullanmasını sağlıyor.",
     exp_deniz_intern_title: "Endüstriyel Tasarım Stajyeri",
     exp_deniz_intern_period: "Tem 2026 – Eyl 2026 · 3 ay",
 
@@ -201,8 +201,6 @@ const TRANSLATIONS = {
     factory_subtitle: "Muhasebe, satış, ofis, üretim, saha ve montaj süreçlerini tek bir fabrika sistemi olarak tasarlayıp uygulamasını yönetiyorum.",
     factory_cases_title: "Çalışmalar",
     factory_filter_label: "Birime göre filtrele",
-    factory_cta_desc: "Fabrikanızın ölçeğini ve öncelikli süreçlerini paylaşın.",
-    factory_cta_button: "WhatsApp'tan Ulaşın",
     factory_close: "Detayları kapat"
   },
 
@@ -285,7 +283,7 @@ const TRANSLATIONS = {
     filter_fintech: "FinTech",
     filter_game: "Games",
 
-    p_deniz_code_desc: "I build .NET apps to connect teams in glass manufacturing. I organize production data in a Unified Namespace. My goal is for teams to see in their app when a machine finishes a job.",
+    p_deniz_code_desc: "I digitize order and production workflows in glass manufacturing with .NET applications and a shared API.",
     p_deniz_transformation_tag: "Digital Transformation",
     p_hull_cat: "Rhino CAD Plugin",
     p_hull_desc: "Python CAD plugin for Rhinoceros 3D that automatically generates parametric yacht hulls and produces real-time hydrostatic reports.",
@@ -321,7 +319,7 @@ const TRANSLATIONS = {
     exp_deniz_date: "With the company since July 2026",
     exp_deniz_loc: "Kâğıthane, Istanbul, Türkiye · On-site",
     exp_deniz_specialist_period: "Oct 2026 – Present",
-    exp_deniz_specialist_desc: "I combine UI/UX design and custom software development to digitize glass manufacturing workflows. I organize production data in a Unified Namespace (UNS) so different teams can work with the same information.",
+    exp_deniz_specialist_desc: "I digitize glass order and manufacturing workflows through interface design and custom software. A shared API lets teams work with order and production information in the same system.",
     exp_deniz_intern_title: "Industrial Design Intern",
     exp_deniz_intern_period: "Jul 2026 – Sep 2026 · 3 mos",
 
@@ -407,8 +405,6 @@ const TRANSLATIONS = {
     factory_subtitle: "I design and manage a unified factory system across accounting, sales, office, production, fieldwork, and assembly.",
     factory_cases_title: "Selected work",
     factory_filter_label: "Filter by department",
-    factory_cta_desc: "Share your factory size and the processes you want to improve.",
-    factory_cta_button: "Contact via WhatsApp",
     factory_close: "Close details"
   }
 };

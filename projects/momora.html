@@ -110,7 +110,8 @@
       const backLink = document.getElementById('back-link');
       const from = params.get('from');
       const defaultSection = p.section_en === 'Software & Interaction' ? 'code' : 'design';
-      backLink.href = 'index.html#' + (from === 'code' || from === 'design' ? from : defaultSection);
+      const returnSections = ['code', 'design', 'factory-systems'];
+      backLink.href = 'index.html#' + (returnSections.includes(from) ? from : defaultSection);
 
       const sectionsRoot = document.getElementById('project-sections');
       const gallery = document.getElementById('project-gallery');
@@ -131,7 +132,9 @@
 
       window.updateProjectDetailI18n = function (lang) {
         const t = TRANSLATIONS[lang] || TRANSLATIONS.tr;
-        backLink.textContent = t.project_back;
+        backLink.textContent = from === 'factory-systems'
+          ? (lang === 'en' ? '← Back to factory systems' : '← Fabrika sistem tasarımına dön')
+          : t.project_back;
 
         // Content variables
         const title = (lang === 'en' && p.title_en) ? p.title_en : p.title;
@@ -226,6 +229,37 @@
         a.rel = 'noopener noreferrer';
         a.className = 'project-external';
         document.getElementById('project-actions').appendChild(a);
+      }
+
+      if (p.whatsappCta) {
+        const contact = document.createElement('a');
+        contact.className = 'project-external';
+        contact.href = 'index.html#contact';
+        contact.rel = 'noopener noreferrer';
+        contact.target = '_blank';
+        document.getElementById('project-actions').appendChild(contact);
+
+        let whatsappNumber = '';
+        function updateFactoryContact(lang) {
+          const isEnglish = lang === 'en';
+          contact.textContent = isEnglish ? p.whatsappCtaText_en : p.whatsappCtaText;
+          const message = isEnglish
+            ? "Hello, I'd like to discuss an end-to-end system design for my factory, inspired by the Deniz Cam Dekorasyon case. Factory size: ____. Priority teams/processes: ____."
+            : 'Merhaba, Deniz Cam Dekorasyon örneğinden yola çıkarak fabrikam için uçtan uca sistem tasarımını konuşmak istiyorum. Fabrika ölçeği: ____. Öncelikli birimler ve süreçler: ____. ';
+          contact.href = whatsappNumber
+            ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.trim())}`
+            : 'index.html#contact';
+        }
+
+        document.addEventListener('site:languagechange', event => {
+          const lang = event.detail?.lang || document.documentElement.lang;
+          updateFactoryContact(lang);
+        });
+        updateFactoryContact(document.documentElement.lang);
+        import('/js/site-config.js').then(({ WHATSAPP_NUMBER }) => {
+          whatsappNumber = WHATSAPP_NUMBER;
+          updateFactoryContact(document.documentElement.lang);
+        }).catch(() => {});
       }
 
       // Gallery: hero + detail images

@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- PROJECT_META_START -->
-  <title>Deniz Cam — Siparişten Üretime | Said Uludağ</title>
-  <meta name="description" content="Deniz Cam Dekorasyon’da özel cam siparişlerini üretim ve montaja taşıyan bir sistem geliştiriyorum. Satış, muhasebe, ofis, saha, imalathane ve montaj…">
+  <title>Deniz Cam — Fabrika Sistem Tasarımı | Said Uludağ</title>
+  <meta name="description" content="Deniz Cam Dekorasyon için özel cam siparişini üretim talimatlarına bağlayan ERP akışı ve arayüzler tasarlıyorum. Bu örnek, birimler arası dijitalleşmenin…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Said Uludağ">
-  <meta property="og:title" content="Deniz Cam — Siparişten Üretime | Said Uludağ">
-  <meta property="og:description" content="Deniz Cam Dekorasyon’da özel cam siparişlerini üretim ve montaja taşıyan bir sistem geliştiriyorum. Satış, muhasebe, ofis, saha, imalathane ve montaj…">
+  <meta property="og:title" content="Deniz Cam — Fabrika Sistem Tasarımı | Said Uludağ">
+  <meta property="og:description" content="Deniz Cam Dekorasyon için özel cam siparişini üretim talimatlarına bağlayan ERP akışı ve arayüzler tasarlıyorum. Bu örnek, birimler arası dijitalleşmenin…">
   <meta property="og:url" content="https://saidow.com/projects/deniz-cam.html">
   <meta property="og:image" content="https://saidow.com/assets/img/deniz-cam/box-edges.jpg">
-  <meta property="og:image:alt" content="Deniz Cam — Siparişten Üretime">
+  <meta property="og:image:alt" content="Deniz Cam — Fabrika Sistem Tasarımı">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Deniz Cam — Siparişten Üretime | Said Uludağ">
-  <meta name="twitter:description" content="Deniz Cam Dekorasyon’da özel cam siparişlerini üretim ve montaja taşıyan bir sistem geliştiriyorum. Satış, muhasebe, ofis, saha, imalathane ve montaj…">
+  <meta name="twitter:title" content="Deniz Cam — Fabrika Sistem Tasarımı | Said Uludağ">
+  <meta name="twitter:description" content="Deniz Cam Dekorasyon için özel cam siparişini üretim talimatlarına bağlayan ERP akışı ve arayüzler tasarlıyorum. Bu örnek, birimler arası dijitalleşmenin…">
   <meta name="twitter:image" content="https://saidow.com/assets/img/deniz-cam/box-edges.jpg">
   <link rel="canonical" href="https://saidow.com/projects/deniz-cam.html">
   <!-- PROJECT_META_END -->
@@ -110,7 +110,8 @@
       const backLink = document.getElementById('back-link');
       const from = params.get('from');
       const defaultSection = p.section_en === 'Software & Interaction' ? 'code' : 'design';
-      backLink.href = 'index.html#' + (from === 'code' || from === 'design' ? from : defaultSection);
+      const returnSections = ['code', 'design', 'factory-systems'];
+      backLink.href = 'index.html#' + (returnSections.includes(from) ? from : defaultSection);
 
       const sectionsRoot = document.getElementById('project-sections');
       const gallery = document.getElementById('project-gallery');
@@ -131,7 +132,9 @@
 
       window.updateProjectDetailI18n = function (lang) {
         const t = TRANSLATIONS[lang] || TRANSLATIONS.tr;
-        backLink.textContent = t.project_back;
+        backLink.textContent = from === 'factory-systems'
+          ? (lang === 'en' ? '← Back to factory systems' : '← Fabrika sistem tasarımına dön')
+          : t.project_back;
 
         // Content variables
         const title = (lang === 'en' && p.title_en) ? p.title_en : p.title;
@@ -226,6 +229,37 @@
         a.rel = 'noopener noreferrer';
         a.className = 'project-external';
         document.getElementById('project-actions').appendChild(a);
+      }
+
+      if (p.whatsappCta) {
+        const contact = document.createElement('a');
+        contact.className = 'project-external';
+        contact.href = 'index.html#contact';
+        contact.rel = 'noopener noreferrer';
+        contact.target = '_blank';
+        document.getElementById('project-actions').appendChild(contact);
+
+        let whatsappNumber = '';
+        function updateFactoryContact(lang) {
+          const isEnglish = lang === 'en';
+          contact.textContent = isEnglish ? p.whatsappCtaText_en : p.whatsappCtaText;
+          const message = isEnglish
+            ? "Hello, I'd like to discuss an end-to-end system design for my factory, inspired by the Deniz Cam Dekorasyon case. Factory size: ____. Priority teams/processes: ____."
+            : 'Merhaba, Deniz Cam Dekorasyon örneğinden yola çıkarak fabrikam için uçtan uca sistem tasarımını konuşmak istiyorum. Fabrika ölçeği: ____. Öncelikli birimler ve süreçler: ____. ';
+          contact.href = whatsappNumber
+            ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.trim())}`
+            : 'index.html#contact';
+        }
+
+        document.addEventListener('site:languagechange', event => {
+          const lang = event.detail?.lang || document.documentElement.lang;
+          updateFactoryContact(lang);
+        });
+        updateFactoryContact(document.documentElement.lang);
+        import('/js/site-config.js').then(({ WHATSAPP_NUMBER }) => {
+          whatsappNumber = WHATSAPP_NUMBER;
+          updateFactoryContact(document.documentElement.lang);
+        }).catch(() => {});
       }
 
       // Gallery: hero + detail images

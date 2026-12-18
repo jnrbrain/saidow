@@ -10,57 +10,62 @@ const PROJECTS = {
   "deniz-cam": {
     featuredImage: "box-edges",
     omitHeroImage: true,
-    section: "Tasarım & Yazılım",
-    category: "Dijital Dönüşüm",
-    title: "Deniz Cam — Siparişten Üretime",
-    meta: "Deniz Cam Dekorasyon · Dijital Dönüşüm Uzmanı · İstanbul",
-    desc: "Deniz Cam Dekorasyon’da özel cam siparişlerini üretim ve montaja taşıyan bir sistem geliştiriyorum. Satış, muhasebe, ofis, saha, imalathane ve montaj ekiplerini aynı iş akışında buluşturmayı hedefliyorum.",
-    section_en: "Design & Code",
-    category_en: "Digital Transformation",
-    title_en: "Deniz Cam — From Order to Production",
+    section: "Sistem Tasarımı",
+    category: "Fabrika Sistem Tasarımı",
+    title: "Deniz Cam — Fabrika Sistem Tasarımı",
+    meta: "Deniz Cam Dekorasyon · Dijital Dönüşüm Uzmanı · Kâğıthane, İstanbul",
+    desc: "Deniz Cam Dekorasyon için özel cam siparişini üretim talimatlarına bağlayan ERP akışı ve arayüzler tasarlıyorum. Bu örnek, birimler arası dijitalleşmenin fabrikaya nasıl uyarlanabileceğini gösteriyor.",
+    section_en: "System Design",
+    category_en: "Factory Systems Design",
+    title_en: "Deniz Cam — Factory Systems Design",
     meta_en: "Deniz Cam Dekorasyon · Digital Transformation Specialist · Istanbul, Türkiye",
-    desc_en: "At Deniz Cam Dekorasyon, I’m building a system that follows each custom glass order through production and installation. My goal is to connect sales, accounting, office staff, field teams, the workshop, and installers in one workflow.",
+    desc_en: "For Deniz Cam Dekorasyon, I’m designing an ERP workflow and interface that carry custom glass orders into production instructions. The case shows how a factory’s teams can work through one connected process.",
+    whatsappCta: true,
+    whatsappCtaText: "Fabrikanız için sistem tasarımını konuşalım",
+    whatsappCtaText_en: "Discuss factory system design",
     sections: [
       {
-        heading: "Tasarım ve üretilebilirlik",
+        heading: "Deniz Cam örneği",
         paragraphs: [
-          "Her birim için kendi işine uygun arayüzler tasarlıyorum. Sipariş ekranında ekipler cam türünü, ölçüleri ve kenar işlemlerini seçebiliyor. Döndürülebilen 3B önizleme, bir kutunun nasıl bir araya geleceğini gösteriyor.",
-          "Üretilebilirlik, bir tasarımın atölyedeki malzeme, makine ve yöntemlerle yapılabilmesi demek. Bu üretim kurallarını arayüze taşıyorum. Siparişten oluşturulan imalathane formu, her parçanın kesim ölçüsünü ve uygulanacak işlemleri gösteriyor."
+          "Özel cam siparişleri için ürün türü, malzeme, ölçü ve kenar işlemlerinin seçildiği ekranlar tasarlıyorum. Döndürülebilen 3B önizleme, seçilen özelliklerin üründe nasıl görüneceğini gösteriyor.",
+          "Siparişten hazırlanan imalathane formu, her parçanın ölçüsünü, malzemesini ve yapılacak işlemleri bir araya getiriyor. Böylece ofiste alınan bilgi, atölyenin kullanacağı açık bir talimata dönüşüyor."
         ]
       },
       {
-        heading: "Yazılım ve sistem tasarımı",
+        heading: "ERP, arayüz ve birimler arası akış",
         paragraphs: [
-          "Her birimin işine uygun .NET uygulamaları geliştiriyorum. Google Firebase ile kimlik doğrulama ve yedekleme için bir API servisi kurdum. Uygulamalar kullanıcı girişini ve yedeklemeyi bu ortak servis üzerinden yönetebiliyor.",
-          "UNS (Unified Namespace), sipariş ve üretim verilerine uygulamaların ortak kullanabileceği adresler verir. Örneğin, bir kesim makinesi işi bitirdiğinde ilgili ekiplerin bu bilgiyi kendi ekranlarında görebileceği bir sistem tasarlıyorum."
+          "Arayüz ve kullanıcı deneyimini her birimin görevine göre kuruyorum: ofiste hızlı giriş ve onay, atölyede net parça talimatı, sahada kolay durum güncellemesi. Deniz Cam’da bu akışı destekleyen .NET uygulamaları geliştiriyorum.",
+          "ERP’yi sipariş, ürün, malzeme, üretim ve teslimat bilgisini ortak kayıtlarda buluşturan iş sistemi olarak tasarlıyorum. Tasarlanan akışta satış sipariş açar, ofis ve planlama bilgiyi doğrular, atölye üretim adımlarını görür; saha ve montaj ekipleri ilerlemeyi aynı kayıttan izler. Google Firebase tabanlı servis kullanıcı girişi ve yedeklemeyi destekliyor."
         ]
       },
       {
-        heading: "İstanbul’daki fabrikalar için hedefim",
+        heading: "Teknik çizimden imalata",
         paragraphs: [
-          "Atölyenin yıllar içinde geliştirdiği üretim bilgisini modern endüstriyel sistemlere aktarıyorum. İstanbul’daki fabrikalarda benzer sistemler kurarak tekrar veri girişini ve ekipler arasındaki beklemeyi azaltmayı hedefliyorum. Makineler de iş durumunu paylaşabildiğinde ekipler işleri daha hızlı takip edebilir ve aynı sürede daha fazla sipariş üretebilir."
+          "Yapay zekâ, PDF veya görsel çizimlerden ürün türü, ölçü, malzeme ve işlem bilgilerini taslak olarak çıkarmaya yardımcı olabilir. Sistem eksik ya da çelişkili bilgileri işaretler; teknik ekip onayladıktan sonra veriler imalat formuna veya makinenin ve üretim yazılımının kabul ettiği dosya biçimine dönüştürülür.",
+          "Makine ve üretim yöntemleri fabrikaya göre değişir. Bu yüzden çizim kontrol edilir; kesim, delik, kenar ve diğer operasyonlar uygun üretim formatında hazırlanır. Son kontrolü üretime aktaracak yetkili kişi yapar."
         ]
       }
     ],
     sections_en: [
       {
-        heading: "Design and manufacturability",
+        heading: "The Deniz Cam case",
         paragraphs: [
-          "I design interfaces around what each team needs to do. The order screen lets teams choose glass types, dimensions, and edge finishes. They can rotate a 3D preview to see how a custom box fits together.",
-          "Manufacturability means a design can be made with the materials, machines, and methods available on the shop floor. I bring those production rules into the interface. The workshop sheet turns an order into cut sizes and finishing instructions for each part."
+          "I’m designing order screens for custom glass products, where teams select the product type, material, dimensions, and edge finishes. A rotatable 3D preview shows how those choices will look in the finished product.",
+          "The workshop sheet brings each part’s dimensions, material, and required operations together. Information captured by the office becomes a clear instruction for the people making the product."
         ]
       },
       {
-        heading: "Software and system design",
+        heading: "ERP, interfaces, and connected teams",
         paragraphs: [
-          "I build .NET applications around each team’s work. I built an API service with Google Firebase for authentication and backups. The apps can use that shared service to sign users in and back up data.",
-          "A Unified Namespace (UNS) gives order and production data shared addresses that different applications can use. For example, I’m designing a way for a cutting machine to report when a cut is complete so the teams waiting for that part can see the update."
+          "I shape the interface around each team’s tasks: quick entry and approvals in the office, clear part instructions in the workshop, and simple status updates in the field. For Deniz Cam, I’m building .NET applications to support this flow.",
+          "I design ERP as a business system that keeps orders, products, materials, production, and delivery in shared records. In the planned flow, sales opens an order, the office and planners check it, the workshop sees production steps, and field and installation teams update progress on the same record. A Google Firebase service supports sign-in and backups."
         ]
       },
       {
-        heading: "My goal for factories in Istanbul",
+        heading: "From technical drawing to production",
         paragraphs: [
-          "I translate established workshop practices into modern industrial software. I want to bring this approach to more factories in Istanbul so teams can spend less time re-entering data and waiting for handoffs. With machines reporting job status, teams could track work faster and get more orders through production."
+          "AI can help extract draft product, dimension, material, and operation details from a PDF or image of a technical drawing. The system flags missing or conflicting information. After a technical team member approves it, the data can be prepared as a workshop sheet or a file suited to the factory’s machine and production software.",
+          "Each factory uses different machines and production methods. The conversion starts with drawing review, then prepares cutting, drilling, edge finishing, and other operations in the required production format. A responsible technical person makes the final check before release."
         ]
       }
     ],

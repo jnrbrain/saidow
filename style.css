@@ -700,6 +700,9 @@ body {
   box-shadow: 0 16px 32px -10px rgba(233, 99, 26, 0.15);
 }
 
+.factory-card[href] { max-width: 520px; color: var(--color-text-main); text-decoration: none; }
+.factory-card-image { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); object-fit: cover; }
+
 .factory-card-header,
 .factory-benefit-header {
   display: flex;

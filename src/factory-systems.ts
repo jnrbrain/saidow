@@ -38,6 +38,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     allDepartments: 'Tüm birimler',
     location: 'Lokasyon',
     details: 'Detayları görüntüle',
+    viewCase: 'Örneği incele',
     workHeading: 'Süreç ve arayüz',
     impactHeading: 'Sonuçlar',
     costAvoided: 'Kurtarılan maliyet',
@@ -54,6 +55,7 @@ const COPY: Record<Locale, Record<string, string>> = {
     allDepartments: 'All departments',
     location: 'Location',
     details: 'View details',
+    viewCase: 'View case',
     workHeading: 'Process and interface',
     impactHeading: 'Results',
     costAvoided: 'Cost avoided',
@@ -153,12 +155,19 @@ if (departmentRoot && casesBlock && factoryList && filterWrap && unitFilter && d
   }
 
   function renderFactoryCard(factory: FactoryRecord): HTMLElement {
-    const card = makeElement('article', 'factory-card');
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-haspopup', 'dialog');
-    card.setAttribute('aria-label', `${copy('details')}: ${factory.companyName}`);
-    card.dataset.factoryId = factory.id;
+    const card = factory.detailUrl
+      ? makeElement('a', 'factory-card')
+      : makeElement('article', 'factory-card');
+    if (card instanceof HTMLAnchorElement && factory.detailUrl) {
+      card.href = factory.detailUrl;
+      card.setAttribute('aria-label', `${copy('viewCase')}: ${factory.companyName}`);
+    } else {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-label', `${copy('details')}: ${factory.companyName}`);
+      card.dataset.factoryId = factory.id;
+    }
     const header = makeElement('div', 'factory-card-header');
     const title = makeElement('h4', 'factory-card-title', factory.companyName);
     const status = makeTag(STATUS_LABELS[locale][factory.status], `factory-status factory-status--${factory.status}`);
@@ -167,10 +176,23 @@ if (departmentRoot && casesBlock && factoryList && filterWrap && unitFilter && d
     const sectorLocation = makeElement('p', 'factory-card-meta', `${localize(factory.sector)} · ${localize(factory.location)}`);
     const summary = makeElement('p', 'factory-card-summary', localize(factory.summary));
     const tags = makeElement('div', 'factory-tag-list');
-    factory.coveredDepartments.forEach(department => tags.append(makeTag(DEPARTMENT_LABELS[locale][department])));
+    if (!factory.detailUrl) {
+      factory.coveredDepartments.forEach(department => tags.append(makeTag(DEPARTMENT_LABELS[locale][department])));
+    }
 
-    const prompt = makeElement('span', 'factory-card-button', copy('details'));
-    card.append(header, sectorLocation, summary, tags, prompt);
+    const visual = factory.detailUrl ? factory.uiUx.visuals[0] : undefined;
+    if (visual) {
+      const thumbnail = makeElement('img', 'factory-card-image');
+      thumbnail.src = visual.src;
+      thumbnail.alt = localize(visual.alt);
+      thumbnail.loading = 'lazy';
+      card.append(thumbnail);
+    }
+
+    const prompt = makeElement('span', 'factory-card-button', copy(factory.detailUrl ? 'viewCase' : 'details'));
+    card.append(header, sectorLocation, summary);
+    if (!factory.detailUrl) card.append(tags);
+    card.append(prompt);
     return card;
   }
 
