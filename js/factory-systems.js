@@ -84,14 +84,21 @@ if (departmentRoot && casesBlock && factoryList && filterWrap && unitFilter && d
         return makeElement('span', className, text);
     }
     function buildWhatsAppUrl(context) {
-        const subject = context === 'factory-inquiry'
-            ? (locale === 'tr' ? 'fabrika sistem tasarımı' : 'factory systems design')
-            : context.startsWith('factory:')
-                ? FACTORIES.find(item => item.id === context.slice('factory:'.length))?.companyName
-                : (locale === 'tr' ? 'portfolyo ve iş birliği' : 'portfolio and collaboration');
-        const message = locale === 'tr'
-            ? `Merhaba, ${subject} hakkında görüşmek istiyorum. Fabrika ölçeği: ____. Optimize edilecek birimler: ____.`
-            : `Hello, I’d like to discuss ${subject}. Factory size: ____. Teams to optimize: ____.`;
+        const isFactoryContext = context === 'factory-inquiry' || context.startsWith('factory:');
+        const factoryName = context.startsWith('factory:')
+            ? FACTORIES.find(item => item.id === context.slice('factory:'.length))?.companyName
+            : undefined;
+        const message = isFactoryContext
+            ? locale === 'tr'
+                ? factoryName
+                    ? `Merhaba, ${factoryName} örneğini inceledim. Kendi fabrikamız için de benzer bir sistem tasarımı hakkında görüşmek isterim. Şirketimizin adı ____, fabrikamız ____ konumunda. Önceliğimiz ____ süreçlerini iyileştirmek. Uygun olduğunuzda görüşebilir miyiz?`
+                    : 'Merhaba, fabrika sistem tasarımı çalışmalarınızı inceledim. Kendi fabrikamız için de uygun bir yaklaşım hakkında görüşmek isterim. Şirketimizin adı ____, fabrikamız ____ konumunda. Önceliğimiz ____ süreçlerini iyileştirmek. Uygun olduğunuzda görüşebilir miyiz?'
+                : factoryName
+                    ? `Hello, I looked at your ${factoryName} case study and would like to discuss a similar system for our factory. Our company is ____, based in ____. We’re looking to improve ____ first. Would you be available to talk?`
+                    : 'Hello, I’ve seen your factory systems design work and would like to discuss an approach for our factory. Our company is ____, based in ____. We’re looking to improve ____ first. Would you be available to talk?'
+            : locale === 'tr'
+                ? 'Merhaba, portfolyonuzu inceledim ve ____ hakkında sizinle görüşmek isterim. Uygun olduğunuzda konuşabilir miyiz?'
+                : 'Hello, I’ve been looking through your portfolio and would like to discuss ____. Would you be available to talk?';
         return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
     function updateWhatsAppLinks() {

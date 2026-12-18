@@ -242,8 +242,8 @@
           const isEnglish = lang === 'en';
           contact.textContent = isEnglish ? p.whatsappCtaText_en : p.whatsappCtaText;
           const message = isEnglish
-            ? "Hello, I'd like to discuss an end-to-end system design for my factory, inspired by the Deniz Cam Dekorasyon case. Factory size: ____. Priority teams/processes: ____."
-            : 'Merhaba, Deniz Cam Dekorasyon örneğinden yola çıkarak fabrikam için uçtan uca sistem tasarımını konuşmak istiyorum. Fabrika ölçeği: ____. Öncelikli birimler ve süreçler: ____. ';
+            ? "Hello, I’ve seen your system design work for Deniz Cam Dekorasyon and would like to discuss a similar approach for our factory. Our company is ____, based in ____. We’re especially interested in improving ____. Would you be available to talk?"
+            : 'Merhaba, Deniz Cam Dekorasyon için yaptığınız sistem tasarımı çalışmasını inceledim. Fabrikamız için de benzer bir yaklaşım üzerine konuşmak isterim. Şirketimizin adı ____, fabrikamız ____ konumunda. Önceliğimiz ____ süreçlerini iyileştirmek. Uygun olduğunuzda görüşebilir miyiz?';
           contact.href = whatsappNumber
             ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.trim())}`
             : 'index.html#contact';
