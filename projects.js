@@ -41,8 +41,8 @@ const PROJECTS = {
       {
         heading: "Teknik çizimden imalata",
         paragraphs: [
-          "Yapay zekâ, PDF veya görsel çizimlerden ürün türü, ölçü, malzeme ve işlem bilgilerini taslak olarak çıkarmaya yardımcı olabilir. Sistem eksik ya da çelişkili bilgileri işaretler; teknik ekip onayladıktan sonra veriler imalat formuna veya makinenin ve üretim yazılımının kabul ettiği dosya biçimine dönüştürülür.",
-          "Makine ve üretim yöntemleri fabrikaya göre değişir. Bu yüzden çizim kontrol edilir; kesim, delik, kenar ve diğer operasyonlar uygun üretim formatında hazırlanır. Son kontrolü üretime aktaracak yetkili kişi yapar."
+          "Teknik çizimleri imalata hazırlarken endüstriyel tasarım ve üretim süreçlerindeki deneyimimle çalışmanın içinde yer alıyorum. Yapay zekâyı PDF veya görsel çizimlerden ürün türü, ölçü, malzeme ve işlem bilgileri için ilk taslağı çıkarmakta kullanıyor; sonuçları çizim ve imalat gerekliliklerine göre gözden geçiriyorum. Eksik ya da çelişkili noktaları belirleyip bilgileri imalathane formuna veya fabrikanın makine ve üretim yazılımının kabul ettiği dosya biçimine göre hazırlıyorum.",
+          "Her fabrikanın makinesi ve üretim yöntemi farklı olduğu için çizimi o üretim koşullarına göre değerlendiriyorum. Kesim, delik, kenar ve diğer operasyonların doğru sırada ve uygun formatta tanımlanmasına katkı sağlıyor; üretime aktarılmadan önce son kontrolleri ilgili teknik ekiple birlikte yapıyorum."
         ]
       }
     ],
@@ -64,8 +64,8 @@ const PROJECTS = {
       {
         heading: "From technical drawing to production",
         paragraphs: [
-          "AI can help extract draft product, dimension, material, and operation details from a PDF or image of a technical drawing. The system flags missing or conflicting information. After a technical team member approves it, the data can be prepared as a workshop sheet or a file suited to the factory’s machine and production software.",
-          "Each factory uses different machines and production methods. The conversion starts with drawing review, then prepares cutting, drilling, edge finishing, and other operations in the required production format. A responsible technical person makes the final check before release."
+          "I take an active role in preparing technical drawings for production, bringing my industrial design and manufacturing experience to the work. I use AI to draft product, dimension, material, and operation details from PDFs or image drawings, then review the results against the drawing and production requirements. I identify missing or conflicting details and prepare the information as a workshop sheet or in a file format accepted by the factory’s machine and production software.",
+          "Because each factory uses different machines and methods, I adapt each drawing to those production conditions. I help define cutting, drilling, edge finishing, and other operations in the right sequence and format, then carry out final checks with the relevant technical team before the information reaches production."
         ]
       }
     ],
