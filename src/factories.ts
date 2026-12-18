@@ -89,8 +89,8 @@ export const FACTORIES: FactoryRecord[] = [
     },
     uiUx: {
       overview: {
-        tr: 'Satış ekibinin sipariş girdiği, ofisin çizimler üzerinden ürün geliştirdiği, alüminyum profil ekibinin hazırlık bilgilerini paylaştığı ve atölyenin üretim talimatlarını izlediği ekranlar tasarlıyorum.',
-        en: 'I design screens for sales to enter orders, the office to develop products from drawings, the aluminum profile team to share preparation details, and the workshop to follow production instructions.'
+        tr: 'Sipariş ekranında müşteri ve ürün bilgileri; imalathane formunda parça ölçüleri, malzeme ve işlem adımları; saha ekranında ise yerinde alınan ölçüler ve montaj notları yer alıyor.',
+        en: 'The order screen holds customer and product details; the workshop sheet lists part dimensions, material, and operations; and the field screen records on-site measurements and installation notes.'
       },
       screensAndFlows: [{
         tr: 'Cam ürününü yapılandırma, ölçüleri düzenleme ve 3B önizlemede kontrol etme akışı.',
