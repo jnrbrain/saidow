@@ -1,3 +1,4 @@
+/* exported TRANSLATIONS */
 const TRANSLATIONS = {
   tr: {
     // Navigation
@@ -7,6 +8,7 @@ const TRANSLATIONS = {
     nav_language: "Dil",
     nav_design: "Tasarım",
     nav_code: "Yazılım",
+    nav_factory: "Fabrika Sistem Tasarımı",
     nav_experience: "Deneyim",
     nav_about: "Hakkımda",
     nav_contact: "İletişim",
@@ -187,7 +189,26 @@ const TRANSLATIONS = {
     // Project Details Page
     project_back: "← Tüm Projeler",
     project_gallery: "Uygulamadan ekranlar ve formlar",
-    project_external: "Projeyi Ziyaret Et ↗"
+    project_external: "Projeyi Ziyaret Et ↗",
+    project_lightbox_label: "Proje görseli",
+    project_lightbox_close: "Görseli kapat",
+    project_lightbox_previous: "Önceki görsel",
+    project_lightbox_next: "Sonraki görsel",
+    project_image_open: "Görseli büyüt",
+
+    // Factory systems section
+    factory_eyebrow: "ÜRETİMİ BİRBİRİNE BAĞLA",
+    factory_title: "Fabrika Sistem Tasarımı",
+    factory_subtitle: "Muhasebe, satış, ofis, imalathane, saha ve montaj birimlerini tek akışta birleştiren yazılım + UI/UX paketleri.",
+    factory_cases_title: "Fabrika işbirlikleri",
+    factory_filter_label: "Birime göre filtrele",
+    factory_empty: "Yeni fabrika çalışmaları eklendikçe burada paylaşılacak. İhtiyacınızı birlikte netleştirebiliriz.",
+    factory_packages_title: "Modüler paketler",
+    factory_packages_intro: "İhtiyaca göre tek birimden başlayıp tüm üretim akışına genişleyin.",
+    factory_cta_title: "Fabrikanızdaki akışı birlikte iyileştirelim.",
+    factory_cta_desc: "Fabrika ölçeğinizi ve hangi birimlerin optimize edilmesini istediğinizi yazın.",
+    factory_cta_button: "WhatsApp'tan Ulaşın",
+    factory_close: "Detayları kapat"
   },
 
   en: {
@@ -198,6 +219,7 @@ const TRANSLATIONS = {
     nav_language: "Language",
     nav_design: "Design",
     nav_code: "Code",
+    nav_factory: "Factory Systems Design",
     nav_experience: "Experience",
     nav_about: "About",
     nav_contact: "Contact",
@@ -378,6 +400,25 @@ const TRANSLATIONS = {
     // Project Details Page
     project_back: "← All Projects",
     project_gallery: "Screens and forms",
-    project_external: "Visit Project ↗"
+    project_external: "Visit Project ↗",
+    project_lightbox_label: "Project image",
+    project_lightbox_close: "Close image viewer",
+    project_lightbox_previous: "Previous image",
+    project_lightbox_next: "Next image",
+    project_image_open: "Open image",
+
+    // Factory systems section
+    factory_eyebrow: "CONNECT THE PRODUCTION FLOW",
+    factory_title: "Factory Systems Design",
+    factory_subtitle: "Software and UI/UX packages that connect accounting, sales, office, workshop, field, and assembly teams in one workflow.",
+    factory_cases_title: "Factory collaborations",
+    factory_filter_label: "Filter by department",
+    factory_empty: "New factory projects will appear here as they are added. Let’s map out what your team needs.",
+    factory_packages_title: "Modular packages",
+    factory_packages_intro: "Start with one team and expand across the production workflow as needed.",
+    factory_cta_title: "Let’s improve the workflow in your factory.",
+    factory_cta_desc: "Share your factory size and which teams you want to optimize.",
+    factory_cta_button: "Contact via WhatsApp",
+    factory_close: "Close details"
   }
 };

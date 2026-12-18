@@ -14,3 +14,6 @@ ref3.jpg
 Thumbs.db
 .vscode/
 .idea/
+dist/
+node_modules/
+.wrangler/

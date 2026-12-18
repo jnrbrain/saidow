@@ -4,6 +4,7 @@
 // TR = varsayılan, _en = İngilizce çeviri
 // ==========================================
 
+/* exported PROJECTS, PROJECT_ORDER */
 const PROJECTS = {
 
   "deniz-cam": {
@@ -345,6 +346,7 @@ const PROJECTS = {
 
   "windy-wand": {
     section: "Yazılım & Etkileşim",
+    omitHeroImage: true,
     category: "Yarışma Birincisi · Dijital Oyun",
     title: "Windy Wand — 1. Ödül",
     meta: "2019 Mersin Technoscope \"Fikrinle Yürü Fikrinle Büyü\" Dijital Oyun Yarışması · Birincilik",
@@ -359,6 +361,7 @@ const PROJECTS = {
 
   "hackathon": {
     section: "Yazılım & Etkileşim",
+    omitHeroImage: true,
     category: "Hackathon İkincisi · Oyun",
     title: "Memory Looper",
     meta: "İTÜ GameTech Hackathon (GoodJob Games) · 2022 · İkincilik",

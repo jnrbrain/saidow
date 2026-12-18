@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           currentLang = 'en';
         }
-      } catch (e) {
+      } catch {
         currentLang = 'tr';
       }
     }
@@ -84,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof updateProjectDetailI18n === 'function') {
         updateProjectDetailI18n(lang);
       }
+      document.dispatchEvent(new CustomEvent('site:languagechange', { detail: { lang } }));
     };
 
     const btnTr = document.getElementById('lang-tr');
@@ -325,17 +326,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const overlay = document.createElement('div');
     overlay.className = 'lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('data-i18n-label', 'project_lightbox_label');
     overlay.innerHTML = `
-      <button class="lightbox-close" aria-label="Kapat">✕</button>
-      <button class="lightbox-arrow prev" aria-label="Önceki">←</button>
+      <button type="button" class="lightbox-close" data-i18n-label="project_lightbox_close">✕</button>
+      <button type="button" class="lightbox-arrow prev" data-i18n-label="project_lightbox_previous">←</button>
       <img class="lightbox-img" alt="">
-      <button class="lightbox-arrow next" aria-label="Sonraki">→</button>
-      <span class="lightbox-counter"></span>`;
+      <button type="button" class="lightbox-arrow next" data-i18n-label="project_lightbox_next">→</button>
+      <span class="lightbox-counter" aria-live="polite" aria-atomic="true"></span>`;
     document.body.appendChild(overlay);
 
     const imgEl = overlay.querySelector('.lightbox-img');
     const counterEl = overlay.querySelector('.lightbox-counter');
+    const closeButton = overlay.querySelector('.lightbox-close');
+    const focusable = [...overlay.querySelectorAll('button:not([disabled])')];
     let current = 0;
+    let opener = null;
+    let previousOverflow = '';
+    let previousInertStates = [];
+
+    const applyOverlayLabels = () => {
+      if (typeof TRANSLATIONS === 'undefined') return;
+      const translations = TRANSLATIONS[document.documentElement.lang] || TRANSLATIONS.tr;
+      overlay.querySelectorAll('[data-i18n-label]').forEach(el => {
+        const label = translations[el.dataset.i18nLabel];
+        if (label) el.setAttribute('aria-label', label);
+      });
+    };
+    applyOverlayLabels();
 
     const images = () => [...gallery.querySelectorAll('img')];
 
@@ -348,29 +368,65 @@ document.addEventListener('DOMContentLoaded', () => {
       counterEl.textContent = `${current + 1} / ${imgs.length}`;
     };
 
-    const open = (i) => {
+    const open = (i, trigger) => {
       show(i);
+      opener = trigger;
+      previousOverflow = document.body.style.overflow;
+      previousInertStates = [...document.body.children]
+        .filter(el => el !== overlay && el.tagName !== 'SCRIPT')
+        .map(el => [el, el.inert]);
+      previousInertStates.forEach(([el]) => { el.inert = true; });
       overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      closeButton.focus();
     };
     const close = () => {
       overlay.classList.remove('open');
-      document.body.style.overflow = '';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = previousOverflow;
+      previousInertStates.forEach(([el, wasInert]) => { el.inert = wasInert; });
+      previousInertStates = [];
+      if (opener && opener.isConnected) opener.focus();
+      opener = null;
     };
 
     gallery.addEventListener('click', (e) => {
       const img = e.target.closest('img');
-      if (img) open(images().indexOf(img));
+      if (img) open(images().indexOf(img), img);
     });
-    overlay.querySelector('.lightbox-close').addEventListener('click', close);
+    gallery.addEventListener('keydown', (e) => {
+      const img = e.target.closest('img');
+      if (!img || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      open(images().indexOf(img), img);
+    });
+    closeButton.addEventListener('click', close);
     overlay.querySelector('.prev').addEventListener('click', () => show(current - 1));
     overlay.querySelector('.next').addEventListener('click', () => show(current + 1));
     overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
     document.addEventListener('keydown', (e) => {
       if (!overlay.classList.contains('open')) return;
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(current - 1);
-      if (e.key === 'ArrowRight') show(current + 1);
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        show(current - 1);
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(current + 1);
+      }
+      if (e.key === 'Tab') {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
