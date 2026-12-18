@@ -197,16 +197,11 @@ const TRANSLATIONS = {
     project_image_open: "Görseli büyüt",
 
     // Factory systems section
-    factory_eyebrow: "ÜRETİMİ BİRBİRİNE BAĞLA",
     factory_title: "Fabrika Sistem Tasarımı",
-    factory_subtitle: "Muhasebe, satış, ofis, imalathane, saha ve montaj birimlerini tek akışta birleştiren yazılım + UI/UX paketleri.",
-    factory_cases_title: "Fabrika işbirlikleri",
+    factory_subtitle: "Muhasebe, satış, ofis, üretim, saha ve montaj süreçlerini tek bir fabrika sistemi olarak tasarlayıp uygulamasını yönetiyorum.",
+    factory_cases_title: "Çalışmalar",
     factory_filter_label: "Birime göre filtrele",
-    factory_empty: "Yeni fabrika çalışmaları eklendikçe burada paylaşılacak. İhtiyacınızı birlikte netleştirebiliriz.",
-    factory_packages_title: "Modüler paketler",
-    factory_packages_intro: "İhtiyaca göre tek birimden başlayıp tüm üretim akışına genişleyin.",
-    factory_cta_title: "Fabrikanızdaki akışı birlikte iyileştirelim.",
-    factory_cta_desc: "Fabrika ölçeğinizi ve hangi birimlerin optimize edilmesini istediğinizi yazın.",
+    factory_cta_desc: "Fabrikanızın ölçeğini ve öncelikli süreçlerini paylaşın.",
     factory_cta_button: "WhatsApp'tan Ulaşın",
     factory_close: "Detayları kapat"
   },
@@ -408,16 +403,11 @@ const TRANSLATIONS = {
     project_image_open: "Open image",
 
     // Factory systems section
-    factory_eyebrow: "CONNECT THE PRODUCTION FLOW",
     factory_title: "Factory Systems Design",
-    factory_subtitle: "Software and UI/UX packages that connect accounting, sales, office, workshop, field, and assembly teams in one workflow.",
-    factory_cases_title: "Factory collaborations",
+    factory_subtitle: "I design and manage a unified factory system across accounting, sales, office, production, fieldwork, and assembly.",
+    factory_cases_title: "Selected work",
     factory_filter_label: "Filter by department",
-    factory_empty: "New factory projects will appear here as they are added. Let’s map out what your team needs.",
-    factory_packages_title: "Modular packages",
-    factory_packages_intro: "Start with one team and expand across the production workflow as needed.",
-    factory_cta_title: "Let’s improve the workflow in your factory.",
-    factory_cta_desc: "Share your factory size and which teams you want to optimize.",
+    factory_cta_desc: "Share your factory size and the processes you want to improve.",
     factory_cta_button: "Contact via WhatsApp",
     factory_close: "Close details"
   }

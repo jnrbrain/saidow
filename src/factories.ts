@@ -57,14 +57,6 @@ export interface FactoryRecord {
   efficiencyMetrics: EfficiencyMetric[];
 }
 
-export interface FactoryPackage {
-  id: 'office-sales' | 'workshop-planning' | 'integrated-field-assembly';
-  title: LocalizedText;
-  summary: LocalizedText;
-  departments: Department[];
-  inclusions: LocalizedText[];
-}
-
 // Add factory records here. The commented shape below is an entry template,
 // not a published or measured case study.
 export const FACTORIES: FactoryRecord[] = [];
@@ -108,48 +100,3 @@ const factoryTemplate: FactoryRecord = {
   }]
 };
 */
-
-export const FACTORY_PACKAGES: FactoryPackage[] = [
-  {
-    id: 'office-sales',
-    title: { tr: 'Ofis & Satış', en: 'Office & Sales' },
-    summary: {
-      tr: 'Teklif, sipariş, müşteri takibi ve ofis iş akışlarını tek bir arayüzde birleştirin.',
-      en: 'Bring quoting, orders, customer follow-up, and office workflows into one interface.'
-    },
-    departments: ['accounting', 'sales', 'office'],
-    inclusions: [
-      { tr: 'Teklif ve sipariş akışı', en: 'Quote and order workflow' },
-      { tr: 'Ekipler arası ortak kayıt', en: 'Shared records across teams' },
-      { tr: 'İş ihtiyacına göre UI/UX', en: 'UI/UX shaped around the work' }
-    ]
-  },
-  {
-    id: 'workshop-planning',
-    title: { tr: 'İmalathane & Planlama', en: 'Workshop & Planning' },
-    summary: {
-      tr: 'İş emirlerini, üretim bilgisini ve kapasite planını atölyenin kullanacağı akışa taşıyın.',
-      en: 'Connect work orders, production details, and capacity planning to the workshop workflow.'
-    },
-    departments: ['office', 'workshop'],
-    inclusions: [
-      { tr: 'İmalathane formları ve talimatlar', en: 'Workshop forms and instructions' },
-      { tr: 'Üretim durumu görünürlüğü', en: 'Production status visibility' },
-      { tr: 'Makine ve süreç verisine hazır yapı', en: 'A structure ready for machine and process data' }
-    ]
-  },
-  {
-    id: 'integrated-field-assembly',
-    title: { tr: 'Tam Entegre Saha & Montaj', en: 'Integrated Field & Assembly' },
-    summary: {
-      tr: 'Saha ölçülerini, montaj planını ve tamamlanma bilgisini ofis ve imalathaneye bağlayın.',
-      en: 'Connect field measurements, assembly plans, and completion updates with the office and workshop.'
-    },
-    departments: ['office', 'workshop', 'field', 'assembly'],
-    inclusions: [
-      { tr: 'Saha verisi ve iş takibi', en: 'Field data and job tracking' },
-      { tr: 'Montaj adımları ve durum güncellemeleri', en: 'Assembly steps and status updates' },
-      { tr: 'Uçtan uca iş akışı tasarımı', en: 'End-to-end workflow design' }
-    ]
-  }
-];

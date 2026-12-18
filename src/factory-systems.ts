@@ -1,10 +1,8 @@
 import {
   DEPARTMENTS,
   FACTORIES,
-  FACTORY_PACKAGES,
   type Department,
   type EfficiencyMetric,
-  type FactoryPackage,
   type FactoryRecord,
   type FactoryStatus,
   type Locale,
@@ -38,83 +36,55 @@ const VERIFICATION_LABELS: Record<Locale, Record<VerificationState, string>> = {
 const COPY: Record<Locale, Record<string, string>> = {
   tr: {
     allDepartments: 'Tüm birimler',
-    noMatchingFactories: 'Bu birimde henüz yayınlanmış fabrika çalışması yok.',
     location: 'Lokasyon',
-    departments: 'Kapsanan birimler',
     details: 'Detayları görüntüle',
-    workHeading: 'Neler yaptım',
-    workflowHeading: 'İş akışı ve otomasyon',
-    simplificationHeading: 'Süreç sadeleştirme',
-    uxHeading: 'Arayüz & UX',
-    screensHeading: 'Ekranlar ve akışlar',
-    fieldHeading: 'Klavye ve saha hızı',
-    visualsHeading: 'Arayüz örnekleri',
-    visualsEmpty: 'Bu vaka için arayüz veya mockup görseli henüz eklenmedi.',
-    financialHeading: 'Maliyet & kazanç',
+    workHeading: 'Süreç ve arayüz',
+    impactHeading: 'Sonuçlar',
     costAvoided: 'Kurtarılan maliyet',
     gain: 'Tahmini / ölçülen kazanç',
-    metricsHeading: 'Verimlilik metrikleri',
     metric: 'Metrik',
     before: 'Önce',
     after: 'Sonra',
     change: 'Değişim',
-    note: 'Doğrulama notu',
     notEntered: 'Henüz girilmedi',
-    packageContact: 'Bu paket için WhatsApp’tan yazın',
-    packageInclusions: 'Paket kapsamı',
     factoryContact: 'Bu fabrika çalışması hakkında WhatsApp’tan yazın',
-    detailsTitle: 'Fabrika çalışma detayı',
     financialPending: 'Bu bilgi henüz doğrulanmadı.'
   },
   en: {
     allDepartments: 'All departments',
-    noMatchingFactories: 'No published factory work is listed for this department yet.',
     location: 'Location',
-    departments: 'Covered departments',
     details: 'View details',
-    workHeading: 'What I did',
-    workflowHeading: 'Workflow and automation',
-    simplificationHeading: 'Process simplification',
-    uxHeading: 'Interface & UX',
-    screensHeading: 'Screens and workflows',
-    fieldHeading: 'Keyboard and field speed',
-    visualsHeading: 'Interface examples',
-    visualsEmpty: 'No interface or mockup visuals have been added for this case yet.',
-    financialHeading: 'Cost & benefit',
+    workHeading: 'Process and interface',
+    impactHeading: 'Results',
     costAvoided: 'Cost avoided',
     gain: 'Estimated / measured gain',
-    metricsHeading: 'Efficiency metrics',
     metric: 'Metric',
     before: 'Before',
     after: 'After',
     change: 'Change',
-    note: 'Verification note',
     notEntered: 'Not entered yet',
-    packageContact: 'Ask about this package on WhatsApp',
-    packageInclusions: 'Package scope',
     factoryContact: 'Ask about this factory work on WhatsApp',
-    detailsTitle: 'Factory project details',
     financialPending: 'This information has not been verified yet.'
   }
 };
 
 const departmentRoot = document.getElementById('factory-systems');
+const casesBlock = document.getElementById('factory-cases-block');
 const factoryList = document.getElementById('factory-list');
-const packageGrid = document.getElementById('factory-packages');
 const filterWrap = document.getElementById('factory-filter-wrap');
 const unitFilter = document.getElementById('factory-unit-filter') as HTMLSelectElement | null;
 const detailDialog = document.getElementById('factory-detail-dialog') as HTMLDialogElement | null;
 const detailContent = document.getElementById('factory-dialog-content');
 
-if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && detailDialog && detailContent) {
+if (departmentRoot && casesBlock && factoryList && filterWrap && unitFilter && detailDialog && detailContent) {
   const factoryListElement = factoryList;
-  const packageGridElement = packageGrid;
+  const casesBlockElement = casesBlock;
   const filterWrapElement = filterWrap;
   const unitFilterElement = unitFilter;
   const detailContentElement = detailContent;
   let locale: Locale = document.documentElement.lang === 'en' ? 'en' : 'tr';
   let selectedDepartment: Department | 'all' = 'all';
-  let openDetail: { kind: 'factory' | 'package'; id: string } | null = null;
+  let openFactoryId: string | null = null;
 
   const copy = (key: string): string => COPY[locale][key] ?? key;
   const localize = (value: LocalizedText): string => value[locale] || value.tr;
@@ -137,11 +107,9 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
   function buildWhatsAppUrl(context: string): string {
     const subject = context === 'factory-inquiry'
       ? (locale === 'tr' ? 'fabrika sistem tasarımı' : 'factory systems design')
-      : context.startsWith('package:')
-        ? FACTORY_PACKAGES.find(item => item.id === context.slice('package:'.length))?.title[locale]
-        : context.startsWith('factory:')
-          ? FACTORIES.find(item => item.id === context.slice('factory:'.length))?.companyName
-          : (locale === 'tr' ? 'portfolyo ve iş birliği' : 'portfolio and collaboration');
+      : context.startsWith('factory:')
+        ? FACTORIES.find(item => item.id === context.slice('factory:'.length))?.companyName
+        : (locale === 'tr' ? 'portfolyo ve iş birliği' : 'portfolio and collaboration');
     const message = locale === 'tr'
       ? `Merhaba, ${subject} hakkında görüşmek istiyorum. Fabrika ölçeği: ____. Optimize edilecek birimler: ____.`
       : `Hello, I’d like to discuss ${subject}. Factory size: ____. Teams to optimize: ____.`;
@@ -167,8 +135,8 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
   }
 
   function renderFilter(): void {
-    filterWrapElement.hidden = FACTORIES.length === 0;
-    if (FACTORIES.length === 0) return;
+    filterWrapElement.hidden = FACTORIES.length < 2;
+    if (FACTORIES.length < 2) return;
 
     const options: HTMLOptionElement[] = [];
     const allOption = makeElement('option', '', copy('allDepartments'));
@@ -210,51 +178,7 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
     factoryListElement.replaceChildren();
     const matches = FACTORIES.filter(factory => selectedDepartment === 'all'
       || factory.coveredDepartments.includes(selectedDepartment));
-
-    if (matches.length === 0) {
-      const empty = makeElement('p', 'factory-empty-state', FACTORIES.length === 0
-        ? (locale === 'tr'
-          ? 'Yeni fabrika çalışmaları eklendikçe burada paylaşılacak. İhtiyacınızı birlikte netleştirebiliriz.'
-          : 'New factory projects will appear here as they are added. Let’s map out what your team needs.')
-        : copy('noMatchingFactories'));
-      factoryListElement.append(empty);
-      return;
-    }
-
     matches.forEach(factory => factoryListElement.append(renderFactoryCard(factory)));
-  }
-
-  function renderPackageCard(factoryPackage: FactoryPackage): HTMLElement {
-    const card = makeElement('article', 'factory-package-card');
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-haspopup', 'dialog');
-    card.setAttribute('aria-label', `${copy('details')}: ${localize(factoryPackage.title)}`);
-    card.dataset.factoryPackageId = factoryPackage.id;
-    const title = makeElement('h4', 'factory-package-title', localize(factoryPackage.title));
-    const summary = makeElement('p', 'factory-package-summary', localize(factoryPackage.summary));
-    const tags = makeElement('div', 'factory-tag-list');
-    factoryPackage.departments.forEach(department => tags.append(makeTag(DEPARTMENT_LABELS[locale][department])));
-    const prompt = makeElement('span', 'factory-card-button', copy('details'));
-    card.append(title, summary, tags, prompt);
-    return card;
-  }
-
-  function renderPackages(): void {
-    packageGridElement.replaceChildren(...FACTORY_PACKAGES.map(renderPackageCard));
-  }
-
-  function addListSection(parent: HTMLElement, title: string, items: LocalizedText[]): void {
-    const section = makeElement('div', 'factory-detail-subsection');
-    section.append(makeElement('h4', 'factory-detail-subtitle', title));
-    if (items.length === 0) {
-      section.append(makeElement('p', 'factory-detail-copy', copy('notEntered')));
-    } else {
-      const list = makeElement('ul', 'factory-detail-list');
-      items.forEach(item => list.append(makeElement('li', '', localize(item))));
-      section.append(list);
-    }
-    parent.append(section);
   }
 
   function verificationTag(state: VerificationState): HTMLSpanElement {
@@ -323,12 +247,9 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
     return wrapper;
   }
 
-  function renderVisuals(factory: FactoryRecord): HTMLElement {
+  function renderVisuals(factory: FactoryRecord): HTMLElement | null {
     const gallery = makeElement('div', 'factory-visual-grid');
-    if (factory.uiUx.visuals.length === 0) {
-      gallery.append(makeElement('p', 'factory-visual-placeholder', copy('visualsEmpty')));
-      return gallery;
-    }
+    if (factory.uiUx.visuals.length === 0) return null;
     factory.uiUx.visuals.forEach(visual => {
       const figure = makeElement('figure', 'factory-visual');
       const image = makeElement('img');
@@ -359,31 +280,30 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
     const workSection = makeElement('section', 'factory-detail-section');
     workSection.append(makeElement('h3', 'factory-detail-heading', copy('workHeading')));
     workSection.append(makeElement('p', 'factory-detail-copy', localize(factory.whatIDid.overview)));
-    addListSection(workSection, copy('workflowHeading'), factory.whatIDid.workflowAutomation);
-    addListSection(workSection, copy('simplificationHeading'), factory.whatIDid.processSimplification);
+    const uxOverview = localize(factory.uiUx.overview);
+    if (uxOverview) workSection.append(makeElement('p', 'factory-detail-copy', uxOverview));
+    const workItems = [
+      ...factory.whatIDid.workflowAutomation,
+      ...factory.whatIDid.processSimplification,
+      ...factory.uiUx.screensAndFlows,
+      ...factory.uiUx.fieldSpeedImprovements
+    ];
+    if (workItems.length > 0) {
+      const list = makeElement('ul', 'factory-detail-list');
+      workItems.forEach(item => list.append(makeElement('li', '', localize(item))));
+      workSection.append(list);
+    }
+    const visuals = renderVisuals(factory);
+    if (visuals) workSection.append(visuals);
 
-    const uxSection = makeElement('section', 'factory-detail-section');
-    uxSection.append(makeElement('h3', 'factory-detail-heading', copy('uxHeading')));
-    uxSection.append(makeElement('p', 'factory-detail-copy', localize(factory.uiUx.overview)));
-    addListSection(uxSection, copy('screensHeading'), factory.uiUx.screensAndFlows);
-    addListSection(uxSection, copy('fieldHeading'), factory.uiUx.fieldSpeedImprovements);
-    const visualSubsection = makeElement('div', 'factory-detail-subsection');
-    visualSubsection.append(makeElement('h4', 'factory-detail-subtitle', copy('visualsHeading')));
-    visualSubsection.append(renderVisuals(factory));
-    uxSection.append(visualSubsection);
-
-    const benefitsSection = makeElement('section', 'factory-detail-section');
-    benefitsSection.append(makeElement('h3', 'factory-detail-heading', copy('financialHeading')));
+    const impactSection = makeElement('section', 'factory-detail-section');
+    impactSection.append(makeElement('h3', 'factory-detail-heading', copy('impactHeading')));
     const benefits = makeElement('div', 'factory-benefits-grid');
     benefits.append(
       renderBenefit(copy('costAvoided'), factory.costBenefit.costAvoided),
       renderBenefit(copy('gain'), factory.costBenefit.gain)
     );
-    benefitsSection.append(benefits);
-
-    const metricsSection = makeElement('section', 'factory-detail-section');
-    metricsSection.append(makeElement('h3', 'factory-detail-heading', copy('metricsHeading')));
-    metricsSection.append(renderMetricTable(factory.efficiencyMetrics));
+    impactSection.append(benefits, renderMetricTable(factory.efficiencyMetrics));
 
     const contact = makeElement('a', 'factory-detail-contact', copy('factoryContact'));
     contact.href = 'mailto:m.saiduludag@gmail.com';
@@ -391,47 +311,18 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
     contact.rel = 'noopener noreferrer';
     contact.dataset.whatsappContext = `factory:${factory.id}`;
 
-    detailContentElement.append(heading, summary, metadata, departments, workSection, uxSection, benefitsSection, metricsSection, contact);
-    updateWhatsAppLinks();
-  }
-
-  function renderPackageDetails(factoryPackage: FactoryPackage): void {
-    detailContentElement.replaceChildren();
-    const heading = makeElement('h2', 'factory-detail-title', localize(factoryPackage.title));
-    heading.id = 'factory-dialog-title';
-    const summary = makeElement('p', 'factory-detail-lead', localize(factoryPackage.summary));
-    const departments = makeElement('div', 'factory-tag-list factory-detail-departments');
-    factoryPackage.departments.forEach(department => departments.append(makeTag(DEPARTMENT_LABELS[locale][department])));
-
-    const scope = makeElement('section', 'factory-detail-section');
-    scope.append(makeElement('h3', 'factory-detail-heading', copy('packageInclusions')));
-    const list = makeElement('ul', 'factory-detail-list');
-    factoryPackage.inclusions.forEach(item => list.append(makeElement('li', '', localize(item))));
-    scope.append(list);
-
-    const contact = makeElement('a', 'factory-detail-contact', copy('packageContact'));
-    contact.href = 'mailto:m.saiduludag@gmail.com';
-    contact.target = '_blank';
-    contact.rel = 'noopener noreferrer';
-    contact.dataset.whatsappContext = `package:${factoryPackage.id}`;
-
-    detailContentElement.append(heading, summary, departments, scope, contact);
+    detailContentElement.append(heading, summary, metadata, departments, workSection, impactSection, contact);
     updateWhatsAppLinks();
   }
 
   function render(): void {
+    casesBlockElement.hidden = FACTORIES.length === 0;
     renderFilter();
     renderFactoryList();
-    renderPackages();
     updateWhatsAppLinks();
-    if (openDetail) {
-      if (openDetail.kind === 'factory') {
-        const factory = FACTORIES.find(item => item.id === openDetail?.id);
-        if (factory) renderFactoryDetails(factory);
-      } else {
-        const factoryPackage = FACTORY_PACKAGES.find(item => item.id === openDetail?.id);
-        if (factoryPackage) renderPackageDetails(factoryPackage);
-      }
+    if (openFactoryId) {
+      const factory = FACTORIES.find(item => item.id === openFactoryId);
+      if (factory) renderFactoryDetails(factory);
     }
   }
 
@@ -446,7 +337,7 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
     if (!card || !detailDialog) return;
     const factory = FACTORIES.find(item => item.id === card.dataset.factoryId);
     if (!factory) return;
-    openDetail = { kind: 'factory', id: factory.id };
+    openFactoryId = factory.id;
     renderFactoryDetails(factory);
     detailDialog.showModal();
   });
@@ -458,38 +349,15 @@ if (departmentRoot && factoryList && packageGrid && filterWrap && unitFilter && 
     event.preventDefault();
     const factory = FACTORIES.find(item => item.id === card.dataset.factoryId);
     if (!factory) return;
-    openDetail = { kind: 'factory', id: factory.id };
+    openFactoryId = factory.id;
     renderFactoryDetails(factory);
-    detailDialog.showModal();
-  });
-  packageGridElement.addEventListener('click', event => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const card = target.closest<HTMLElement>('[data-factory-package-id]');
-    if (!card || !detailDialog) return;
-    const factoryPackage = FACTORY_PACKAGES.find(item => item.id === card.dataset.factoryPackageId);
-    if (!factoryPackage) return;
-    openDetail = { kind: 'package', id: factoryPackage.id };
-    renderPackageDetails(factoryPackage);
-    detailDialog.showModal();
-  });
-  packageGridElement.addEventListener('keydown', event => {
-    const target = event.target;
-    if (!(target instanceof HTMLElement) || !['Enter', ' '].includes(event.key)) return;
-    const card = target.closest<HTMLElement>('.factory-package-card[data-factory-package-id]');
-    if (!card) return;
-    event.preventDefault();
-    const factoryPackage = FACTORY_PACKAGES.find(item => item.id === card.dataset.factoryPackageId);
-    if (!factoryPackage || !detailDialog) return;
-    openDetail = { kind: 'package', id: factoryPackage.id };
-    renderPackageDetails(factoryPackage);
     detailDialog.showModal();
   });
   detailDialog.querySelector('[data-factory-dialog-close]')?.addEventListener('click', () => detailDialog.close());
   detailDialog.addEventListener('click', event => {
     if (event.target === detailDialog) detailDialog.close();
   });
-  detailDialog.addEventListener('close', () => { openDetail = null; });
+  detailDialog.addEventListener('close', () => { openFactoryId = null; });
 
   document.addEventListener('site:languagechange', event => {
     const selected = (event as CustomEvent<{ lang?: string }>).detail?.lang;
