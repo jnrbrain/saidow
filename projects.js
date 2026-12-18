@@ -113,12 +113,12 @@ const PROJECTS = {
     category: "Gemi & Yat Tasarımı",
     title: "12m Lobster Yat Tasarımı",
     meta: "İTÜ ENT 453E Yat Tasarımı Temel İlkeleri · 2025-2026",
-    desc: "12 metrelik Lobster tipi yatın konsept geliştirme, eskiz, hidrostatik analiz, 3D yüzey modelleme, kesit (sections) ve iç mekan tasarımını kapsayan bütünsel yat tasarım projesi. Proje kapsamında hidrostatik değerleri otomatik hesaplayan Rhino eklentisi de geliştirildi.",
+    desc: "İTÜ ENT 453E dersi kapsamında yürüttüğümüz 12 metrelik Lobster yat projesi, iki iç mimar ve üç endüstriyel tasarımcıdan oluşan beş kişilik bir ekip çalışmasıydı. İç mimar ekip arkadaşlarım yatın iç mekân tasarımını üstlendi. Diğer iki endüstriyel tasarımcı ekip arkadaşım tasarım geliştirme, teknik çizimler, sunum ve prototipleme çalışmalarını yürüttü. Ben yat tasarımını 3B yüzey modeline dönüştürdüm ve hidrostatik değerleri hesaplayan bir Rhino eklentisi yazdım.",
     section_en: "Industrial Design",
     category_en: "Naval & Yacht Design",
     title_en: "12m Lobster Yacht Design",
     meta_en: "ITU ENT 453E Basic Principles of Yacht Design · 2025-2026",
-    desc_en: "A holistic yacht design project covering concept development, sketching, hydrostatic analysis, 3D surface modeling, sections, and interior design for a 12-meter Lobster type yacht. A Rhino plugin for automatic hydrostatic calculations was also developed as part of the project.",
+    desc_en: "Our 12-meter Lobster yacht project for ITU’s ENT 453E course was a five-person group project with two interior architects and three industrial designers. My interior-architecture teammates designed the yacht’s interior. My two industrial design teammates handled design development, technical drawings, presentation, and prototyping. I translated the design into a 3D surface model and wrote a Rhino plugin to calculate hydrostatic values.",
     images: 5
   },
 
